@@ -1,301 +1,1436 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="scroll-smooth" data-theme="light" data-font-scale="100">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ireneusz Głuski | Komunikacja, warsztaty i projektowanie informacji</title>
-  <meta name="description" content="Ireneusz Głuski (igluski.pl) — warsztaty komunikacyjne i symulacje decyzyjne dla zespołów B2B, uczelni i instytucji. Doświadczenie od 2016 r." />
-  <link rel="canonical" href="https://igluski.pl/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ireneusz Głuski",
-    "url": "https://igluski.pl/",
-    "email": "mailto:kontakt@igluski.pl",
-    "jobTitle": "Trener komunikacji i twórca warsztatów"
-  }
-  </script>
-  <style>
-    :root {
-      --bg: #E6E4DD;
-      --surface: #FFFFFF;
-      --surface-alt: #F7F7F5;
-      --line: #121212;
-      --text: #121212;
-      --muted: #4A4A4F;
-      --purple: #8547FF;
-      --green: #34B682;
-      --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.5;
-      padding: 20px;
-    }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-    .bento {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-    }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 20px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-    }
-    .nav-links a:hover { color: var(--purple); }
-    .btn {
-      display: inline-block;
-      background: var(--purple);
-      color: #FFFFFF !important;
-      border: 1.5px solid var(--line);
-      padding: 9px 16px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .btn:hover { background: #121212; }
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text) !important;
-    }
-    .btn-ghost:hover {
-      background: var(--green);
-      color: #121212 !important;
-    }
-    .hero {
-      padding: 42px 28px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--purple);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-    .lead {
-      font-size: 16px;
-      color: var(--muted);
-      margin-bottom: 22px;
-      max-width: 56ch;
-    }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .hero-side {
-      background: var(--surface-alt);
-      border: 1.5px solid var(--line);
-      padding: 18px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      display: grid;
-      gap: 10px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--green);
-      border: 1.5px solid var(--line);
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 600;
-      width: fit-content;
-    }
-    .trust {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 20px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: var(--surface-alt);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .card {
-      padding: 24px;
-      display: grid;
-      gap: 12px;
-      align-content: start;
-    }
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--purple);
-    }
-    h2 { font-size: 22px; letter-spacing: -0.01em; }
-    .card p { font-size: 15px; color: var(--muted); }
-    .vault {
-      background: #121212;
-      color: #FFFFFF;
-      padding: 26px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .vault p { color: #D4D4D8; max-width: 60ch; font-size: 14.5px; margin-top: 6px; }
-    .footer {
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-    }
-    .copy-msg {
-      color: var(--green);
-      font-weight: 600;
-      margin-left: 8px;
-      display: none;
-    }
-    @media (max-width: 780px) {
-      .hero, .grid-2 { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <nav class="bento nav">
-      <a href="/" class="brand">igluski.pl // #advike</a>
-      <div class="nav-links">
-        <a href="/o-mnie/">O mnie</a>
-        <a href="/karta-przygotowania-a4.html">Karta A4</a>
-        <a href="#kontakt" class="btn">Kontakt</a>
-      </div>
-    </nav>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ireneusz Głuski — Narzędzia komunikacyjne, warsztaty i wystąpienia | igluski.pl</title>
+    <meta name="description" content="Ireneusz Głuski (igluski.pl // #advike) — projektant narzędzi komunikacyjnych, gier i warsztatów zamkniętych. Pomagam liderom i zespołom projektować rozmowy, wystąpienia i przepływ informacji.">
+    <link rel="canonical" href="https://igluski.pl/">
+    <link rel="alternate" hreflang="pl" href="https://igluski.pl/">
+    <link rel="alternate" hreflang="en" href="https://igluski.pl/en/">
+    <link rel="alternate" hreflang="x-default" href="https://igluski.pl/">
 
-    <header class="bento hero">
-      <div>
-        <div class="kicker">Ireneusz Głuski • od 2016 r.</div>
-        <h1>Projektuję komunikację i warsztaty, które porządkują decyzje w zespołach.</h1>
-        <p class="lead">
-          Wspieram firmy B2B, uczelnie i instytucje publiczne w ograniczaniu szumu informacyjnego,
-          budowaniu jasnych procesów oraz prowadzeniu ważnych rozmów bez zbędnych tarć.
-        </p>
-        <div class="actions">
-          <a href="#kontakt" class="btn">Napisz do mnie</a>
-          <a href="/o-mnie/" class="btn btn-ghost">Poznaj moje podejście</a>
+    <!-- Fonty Google: Space Grotesk (nagłówki i tekst) + IBM Plex Mono (etykiety, przyciski, nawigacja) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Wstępne odczytanie preferencji dostępności przed wyrenderowaniem strony -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('igluski_theme');
+                const savedScale = localStorage.getItem('igluski_font_scale');
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                }
+                if (savedScale === '100' || savedScale === '112' || savedScale === '125') {
+                    document.documentElement.setAttribute('data-font-scale', savedScale);
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace'],
+                    },
+                    colors: {
+                        canvas: 'var(--bg-canvas)',
+                        paper: 'var(--bg-paper)',
+                        card: 'var(--bg-card)',
+                        ink: 'var(--text-primary)',
+                        inkMuted: 'var(--text-secondary)',
+                        gridLine: 'var(--line)',
+                        ikePurple: 'var(--brand-purple)',
+                        ikeGreen: 'var(--brand-green)',
+                        ikeGreenText: 'var(--brand-green-text)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Dane strukturalne Schema.org JSON-LD (Person) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://igluski.pl/#person",
+        "name": "Ireneusz Głuski",
+        "alternateName": ["Ike", "i.gluski", "#advike"],
+        "url": "https://igluski.pl/",
+        "email": "mailto:kontakt@igluski.pl",
+        "jobTitle": "Projektant narzędzi komunikacyjnych, gier i warsztatów zamkniętych",
+        "knowsAbout": [
+            "Projektowanie komunikacji",
+            "Wystąpienia publiczne",
+            "Odporność na szum informacyjny",
+            "Gamifikacja i facylitacja procesów",
+            "Komunikacja w organizacjach i na LinkedIn"
+        ],
+        "affiliation": [
+            { "@type": "Organization", "name": "Biuro Doradców ds. Klimatu Miasta Krakowa" },
+            { "@type": "CollegeOrUniversity", "name": "Uniwersytet Marii Curie-Skłodowskiej (UMCS)" },
+            { "@type": "CollegeOrUniversity", "name": "Uniwersytet Jagielloński" }
+        ],
+        "sameAs": [
+            "https://www.linkedin.com/in/i-gluski"
+        ]
+    }
+    </script>
+
+    <style>
+        /* Tryb jasny (domyślny) */
+        :root,
+        html[data-theme="light"] {
+            --bg-canvas: #E6E4DD;
+            --bg-paper: #F7F7F5;
+            --bg-card: #FFFFFF;
+            --line: #121212;
+            --text-primary: #121212;
+            --text-secondary: #3A3A36;
+            --brand-purple: #8547FF;
+            --brand-green: #34B682;
+            --brand-green-text: #121212;
+            --inv-bg: #121212;
+            --inv-text: #F7F7F5;
+            --svg-ring-bg: #E5E5E0;
+        }
+
+        /* Tryb ciemny ([data-theme="dark"]) */
+        html[data-theme="dark"] {
+            --bg-canvas: #0B0B0D;
+            --bg-paper: #141418;
+            --bg-card: #1C1C21;
+            --line: #383842;
+            --text-primary: #F4F4F0;
+            --text-secondary: #C8C8C0;
+            --brand-purple: #7835FA;
+            --brand-green: #3AD094;
+            --brand-green-text: #0B0B0D;
+            --inv-bg: #1C1C21;
+            --inv-text: #F4F4F0;
+            --svg-ring-bg: #2A2A32;
+        }
+
+        /* 3 poziomy skali czcionek */
+        html[data-font-scale="100"] { font-size: 16px; }
+        html[data-font-scale="112"] { font-size: 18px; }
+        html[data-font-scale="125"] { font-size: 20px; }
+
+        /* Zero zaokrągleń (Swiss Bento / Mondrian / Metro) */
+        *, *::before, *::after {
+            border-radius: 0px !important;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.68;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* System czystych linii podziału 1.5px */
+        .bento-frame {
+            background-color: var(--line);
+            border: 1.5px solid var(--line);
+            display: grid;
+            gap: 1.5px;
+        }
+
+        .bento-frame-inner {
+            background-color: var(--line);
+            display: grid;
+            gap: 1.5px;
+        }
+
+        .bento-frame > *,
+        .bento-frame-inner > * {
+            min-width: 0;
+        }
+
+        /* Kolumny gridu odporne na przepełnienie minmax(0, 1fr) */
+        .grid-cols-bento-hero {
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        }
+        .grid-cols-bento-trust {
+            grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        }
+        .grid-cols-bento-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .grid-cols-bento-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .grid-cols-bento-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .grid-cols-bento-contact {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        }
+        .grid-cols-bento-workshops {
+            grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        }
+
+        @media (max-width: 1024px) {
+            .grid-cols-bento-hero,
+            .grid-cols-bento-trust,
+            .grid-cols-bento-contact,
+            .grid-cols-bento-workshops {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .grid-cols-bento-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-cols-bento-3,
+            .grid-cols-bento-4,
+            .grid-cols-bento-2 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        /* Przyklejony pasek nawigacji */
+        header.site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-card);
+            border-bottom: 1.5px solid var(--line);
+        }
+
+        .nav-desktop-links {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .nav-mobile-controls {
+            display: none;
+            align-items: stretch;
+        }
+
+        @media (max-width: 860px) {
+            .nav-desktop-links { display: none !important; }
+            .nav-mobile-controls { display: flex !important; }
+        }
+
+        /* Nagłówek kafelka w sekcji Metoda */
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .step-badge {
+            padding: 0.2rem 0.625rem;
+            border: 1.5px solid var(--line);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Powierzchnia odwrócona */
+        .surface-inv {
+            background-color: var(--inv-bg);
+            color: var(--inv-text);
+        }
+
+        /* Subtelne przesunięcie interaktywnych przycisków */
+        .swiss-shift {
+            transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+        }
+        .swiss-shift:hover { transform: translate(-2px, -2px); }
+        .swiss-shift:active { transform: translate(0px, 0px); }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--brand-purple);
+            outline-offset: -3px;
+        }
+
+        .hold-vault-btn {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .step-tile {
+            transition: background-color 0.22s ease, color 0.22s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ikePurple selection:text-white">
+
+    <!-- Komunikaty czytnika ekranu -->
+    <div id="a11y-live-region" class="sr-only" aria-live="polite"></div>
+
+    <!-- 1. NIEPRZYKLEJONY PASEK NARZĘDZIOWY (UTILITY BAR: DOSTĘPNOŚĆ + JĘZYK) -->
+    <div class="utility-bar bg-paper border-b-[1.5px] border-gridLine font-mono text-[0.875rem] font-semibold" role="region" aria-label="Ustawienia dostępności i języka">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-stretch justify-between">
+            <!-- Lewa strona: Motyw + Skala czcionki -->
+            <div class="flex flex-wrap items-stretch">
+                <button type="button" id="theme-toggle-btn" aria-pressed="false" title="Przełącz tryb jasny i ciemny" class="flex items-center gap-2 px-4 sm:px-6 py-2.5 border-r-[1.5px] border-gridLine bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText transition-colors font-bold cursor-pointer whitespace-nowrap">
+                    <span id="theme-icon" aria-hidden="true">&#9789;</span>
+                    <span>Motyw: <span id="theme-label">Jasny</span></span>
+                </button>
+
+                <div class="flex items-stretch border-r-[1.5px] border-gridLine bg-card" role="group" aria-label="Skala wielkości tekstu">
+                    <button type="button" data-scale="100" aria-pressed="true" title="Czcionka standardowa (100%)" class="font-scale-btn px-3.5 py-2.5 flex items-center justify-center font-bold text-[0.875rem] bg-ink text-paper cursor-pointer transition-colors">A</button>
+                    <button type="button" data-scale="112" aria-pressed="false" title="Czcionka powiększona (112%)" class="font-scale-btn px-3.5 py-2.5 flex items-center justify-center font-bold text-[0.875rem] border-l-[1.5px] border-gridLine bg-card text-ink hover:bg-ikeGreen hover:text-ikeGreenText cursor-pointer transition-colors">A+</button>
+                    <button type="button" data-scale="125" aria-pressed="false" title="Czcionka duża (125%)" class="font-scale-btn px-3.5 py-2.5 flex items-center justify-center font-bold text-[0.875rem] border-l-[1.5px] border-gridLine bg-card text-ink hover:bg-ikeGreen hover:text-ikeGreenText cursor-pointer transition-colors">A++</button>
+                </div>
+            </div>
+
+            <!-- Prawa strona: Przełącznik języka PL | EN -->
+            <div class="flex items-stretch ml-auto">
+                <button type="button" id="lang-switch-btn" class="flex items-center px-4 sm:px-6 py-2.5 border-l-[1.5px] border-gridLine bg-card text-ink hover:bg-ikeGreen hover:text-ikeGreenText transition-colors font-bold text-[0.875rem] cursor-pointer whitespace-nowrap">
+                    <span>PL</span>
+                    <span class="mx-1.5 opacity-45">|</span>
+                    <span class="opacity-65">EN</span>
+                </button>
+            </div>
         </div>
-      </div>
-      <aside class="hero-side">
-        <span class="badge">Doświadczenie od 2016</span>
-        <div><strong>Branże:</strong> IT, Fashion, Retail, Zrównoważony rozwój</div>
-        <div><strong>Format:</strong> Warsztaty zamknięte, symulacje, wystąpienia</div>
-        <div><strong>E-mail:</strong> kontakt@igluski.pl</div>
-      </aside>
+
+        <!-- Powiadomienie o wersji angielskiej -->
+        <div id="lang-notice-bar" class="hidden bg-ikeGreen text-ikeGreenText border-t-[1.5px] border-gridLine">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4 font-mono text-[0.875rem] font-semibold">
+                <span>Angielskojęzyczna wersja strony pod marką <strong>Ike</strong> (<code>igluski.pl/en/</code>) jest obecnie w przygotowaniu.</span>
+                <button type="button" id="close-lang-notice" class="px-3 py-1.5 bg-ink text-paper cursor-pointer shrink-0 font-bold">Zamknij [&times;]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. PRZYKLEJONE MENU GŁÓWNE (SITE-NAV: LOGO + 4 LINKI / MENU <= 860px) -->
+    <header class="site-nav">
+        <div class="max-w-7xl mx-auto flex items-stretch justify-between">
+            <!-- Lewa strona: Logo -->
+            <a href="#start" data-nav-view="home" data-scroll-target="#start" class="app-nav-trigger flex items-center px-4 sm:px-6 py-4 border-r-[1.5px] border-gridLine hover:bg-ink hover:text-paper transition-colors group shrink-0">
+                <span class="font-bold text-[1.125rem] sm:text-[1.25rem] tracking-tight whitespace-nowrap">
+                    IRENEUSZ <span class="font-mono text-ikePurple group-hover:text-ikeGreen">//</span> #advike
+                </span>
+            </a>
+
+            <!-- Prawa strona (Desktop > 860px): 4 linki -->
+            <nav aria-label="Główna nawigacja" class="nav-desktop-links font-mono text-[0.875rem] font-semibold">
+                <button type="button" id="nav-btn-about" data-nav-view="about" class="app-nav-trigger flex items-center px-5 lg:px-6 border-l-[1.5px] border-gridLine hover:bg-ikeGreen hover:text-ikeGreenText transition-colors cursor-pointer whitespace-nowrap">O mnie</button>
+                <a href="#advike" data-nav-view="home" data-scroll-target="#advike" class="app-nav-trigger flex items-center px-5 lg:px-6 border-l-[1.5px] border-gridLine hover:bg-ikeGreen hover:text-ikeGreenText transition-colors whitespace-nowrap">#advike</a>
+                <a href="#warsztaty" data-nav-view="home" data-scroll-target="#warsztaty" class="app-nav-trigger flex items-center px-5 lg:px-6 border-l-[1.5px] border-gridLine hover:bg-ikeGreen hover:text-ikeGreenText transition-colors whitespace-nowrap">Warsztaty</a>
+                <a href="#kontakt" data-nav-view="home" data-scroll-target="#kontakt" class="app-nav-trigger flex items-center px-5 lg:px-6 border-l-[1.5px] border-gridLine bg-ikePurple text-white hover:opacity-90 transition-opacity font-bold whitespace-nowrap">Kontakt</a>
+            </nav>
+
+            <!-- Prawa strona (Mobile <= 860px): Przycisk MENU z ramką 1.5px -->
+            <div class="nav-mobile-controls p-2.5 pr-4">
+                <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" class="px-5 py-2 bg-card text-ink border-[1.5px] border-gridLine hover:bg-ink hover:text-paper font-mono text-[0.875rem] font-bold tracking-wider cursor-pointer transition-colors">
+                    MENU
+                </button>
+            </div>
+        </div>
+
+        <!-- Szuflada mobilna z wyraźną separacją 3px -->
+        <div id="mobile-nav-drawer" class="hidden bg-paper border-t-[1.5px] border-gridLine font-mono text-[0.875rem] font-semibold">
+            <nav aria-label="Nawigacja mobilna">
+                <div class="px-5 py-2.5 bg-card border-b-[1.5px] border-gridLine text-[0.875rem] font-bold uppercase text-inkMuted">Nawigacja</div>
+                <button type="button" data-nav-view="about" class="app-nav-trigger w-full text-left block px-5 py-4 border-b-[1.5px] border-gridLine hover:bg-ikeGreen hover:text-ikeGreenText cursor-pointer">01. O mnie</button>
+                <a href="#advike" data-nav-view="home" data-scroll-target="#advike" class="app-nav-trigger block px-5 py-4 border-b-[1.5px] border-gridLine hover:bg-ikeGreen hover:text-ikeGreenText">02. #advike</a>
+                <a href="#warsztaty" data-nav-view="home" data-scroll-target="#warsztaty" class="app-nav-trigger block px-5 py-4 border-b-[1.5px] border-gridLine hover:bg-ikeGreen hover:text-ikeGreenText">03. Warsztaty</a>
+                <a href="#kontakt" data-nav-view="home" data-scroll-target="#kontakt" class="app-nav-trigger block px-5 py-4 bg-ikePurple text-white font-bold">04. Kontakt</a>
+            </nav>
+
+            <!-- Wyraźna separacja 3px -->
+            <div class="border-t-[3px] border-gridLine bg-card p-5 space-y-4" role="region" aria-label="Dostępność i język">
+                <div class="text-[0.875rem] font-bold uppercase text-ikePurple">Dostępność i język</div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-[1.5px] border-gridLine">
+                    <span class="text-[0.875rem] font-bold uppercase text-inkMuted">Motyw:</span>
+                    <button type="button" id="theme-toggle-mobile-btn" class="px-4 py-2.5 border-[1.5px] border-gridLine bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText font-bold text-[0.875rem] cursor-pointer">
+                        Motyw: <span id="theme-label-mobile">Jasny</span>
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-[1.5px] border-gridLine">
+                    <span class="text-[0.875rem] font-bold uppercase text-inkMuted">Skala tekstu:</span>
+                    <div class="inline-flex border-[1.5px] border-gridLine">
+                        <button type="button" data-scale="100" aria-pressed="true" class="font-scale-btn px-4 py-2.5 font-bold text-[0.875rem] bg-ink text-paper cursor-pointer">A</button>
+                        <button type="button" data-scale="112" aria-pressed="false" class="font-scale-btn px-4 py-2.5 font-bold text-[0.875rem] border-l-[1.5px] border-gridLine bg-card text-ink cursor-pointer">A+</button>
+                        <button type="button" data-scale="125" aria-pressed="false" class="font-scale-btn px-4 py-2.5 font-bold text-[0.875rem] border-l-[1.5px] border-gridLine bg-card text-ink cursor-pointer">A++</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-[1.5px] border-gridLine">
+                    <span class="text-[0.875rem] font-bold uppercase text-inkMuted">Język:</span>
+                    <button type="button" id="lang-switch-mobile-btn" class="px-4 py-2.5 border-[1.5px] border-gridLine bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText font-bold text-[0.875rem] cursor-pointer">PL | EN</button>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <section class="bento trust">
-      <span>Zaufali m.in.:</span>
-      <strong>Miasto Kraków</strong>
-      <strong>Uniwersytet Jagielloński</strong>
-      <strong>UMCS</strong>
+    <!-- ===================================================================== -->
+    <!-- WIDOK A: STRONA GŁÓWNA (#view-home)                                   -->
+    <!-- ===================================================================== -->
+    <main id="view-home" class="py-6 sm:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-12">
+
+            <!-- HERO + PASEK ZAUFANIA -->
+            <section id="start" aria-label="Wprowadzenie i zaufanie">
+                <div class="bento-frame">
+                    <!-- 2 kolumny Hero -->
+                    <div class="bento-frame-inner grid-cols-bento-hero">
+                        <!-- Lewa kolumna -->
+                        <div class="bg-paper p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+                            <div>
+                                <div class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikePurple mb-5">
+                                    KOMUNIKACJA // GAMIFIKACJA // WYSTĄPIENIA
+                                </div>
+                                <h1 class="font-bold text-[2.125rem] sm:text-[2.75rem] lg:text-[3rem] leading-[1.12] tracking-tight mb-6">
+                                    Konstruuję skuteczne narzędzia komunikacyjne, wprowadzając wyraźną zmianę od następnej wiadomości.
+                                </h1>
+                                <p class="text-[1.0625rem] sm:text-[1.125rem] text-ink leading-[1.68] max-w-2xl mb-8">
+                                    Nazywam się <strong>Ireneusz Głuski</strong>. Pomagam liderom i zespołom projektować rozmowy, wystąpienia i przepływ informacji. Przekładam wiedzę o zachowaniach na konkretne zmiany, które działają od razu po wyjściu z sali.
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                                <a href="#warsztaty" class="swiss-shift inline-flex items-center justify-center px-6 py-4 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center">
+                                    Sprawdź kierunki warsztatów &rarr;
+                                </a>
+                                <a href="#advike" class="swiss-shift inline-flex items-center justify-center px-6 py-4 bg-card text-ink font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine hover:bg-ikeGreen hover:text-ikeGreenText text-center">
+                                    Czytaj #advike
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Prawa kolumna: klikalny portret -->
+                        <div class="bg-card p-5 sm:p-8 flex flex-col justify-between">
+                            <button type="button" data-nav-view="about" aria-label="Przejdź do podstrony O mnie" class="app-nav-trigger swiss-shift group block w-full text-left border-[1.5px] border-gridLine bg-paper relative min-h-[22rem] sm:min-h-[25rem] cursor-pointer flex flex-col justify-between p-5 pb-20">
+                                <div class="flex items-center justify-between font-mono text-[0.875rem] font-bold text-inkMuted">
+                                    <span>PORTRET // IGLUSKI.PL</span>
+                                    <span>#ADVIKE</span>
+                                </div>
+                                <div class="my-auto flex flex-col items-center justify-center py-4 text-center">
+                                    <svg viewBox="0 0 220 200" class="w-44 h-40 mb-3" role="img" aria-label="Geometryczny portret Ireneusza Głuskiego">
+                                        <rect x="8" y="8" width="204" height="184" style="fill: var(--bg-card); stroke: var(--line);" stroke-width="3"/>
+                                        <rect x="8" y="8" width="64" height="56" style="fill: var(--brand-purple); stroke: var(--line);" stroke-width="3"/>
+                                        <rect x="148" y="8" width="64" height="56" style="fill: var(--brand-green); stroke: var(--line);" stroke-width="3"/>
+                                        <line x1="8" y1="64" x2="212" y2="64" style="stroke: var(--line);" stroke-width="3"/>
+                                        <line x1="8" y1="136" x2="212" y2="136" style="stroke: var(--line);" stroke-width="3"/>
+                                        <circle cx="110" cy="92" r="28" style="fill: var(--bg-paper); stroke: var(--line);" stroke-width="3"/>
+                                        <circle cx="110" cy="92" r="10" style="fill: var(--brand-purple);"/>
+                                        <path d="M54 192 C54 148, 166 148, 166 192" style="fill: var(--brand-green); stroke: var(--line);" stroke-width="3"/>
+                                        <rect x="96" y="136" width="28" height="56" style="fill: var(--text-primary);"/>
+                                    </svg>
+                                    <span class="font-bold text-[1.25rem] text-ink">Ireneusz Głuski</span>
+                                    <span class="font-mono text-[0.875rem] text-inkMuted mt-0.5">Architektura komunikacji &amp; scena</span>
+                                </div>
+                                <div class="absolute bottom-3 left-3 right-3 surface-inv group-hover:bg-ikePurple border-[1.5px] border-gridLine px-4 py-3 flex items-center justify-between gap-2 font-mono text-[0.875rem] font-bold transition-colors">
+                                    <span>Biografia i doświadczenie branżowe</span>
+                                    <span class="px-2.5 py-0.5 bg-ikeGreen text-ikeGreenText group-hover:bg-white group-hover:text-black shrink-0">O mnie &rarr;</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pasek zaufania (czyste tło bez kolorowych plam) -->
+                    <div class="bento-frame-inner grid-cols-bento-trust">
+                        <div class="bg-paper p-5 sm:p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="font-bold text-[1.125rem] mb-2">Szkolę od 2016 roku</div>
+                                <p class="text-[0.9375rem] text-inkMuted leading-relaxed mb-4">
+                                    Praktyczne doświadczenie w branżach: <strong class="text-ink">IT, Fashion, Retail, Zrównoważony rozwój</strong>
+                                </p>
+                            </div>
+                            <button type="button" data-nav-view="about" class="app-nav-trigger text-left font-mono text-[0.875rem] font-bold text-ikePurple hover:text-ink underline underline-offset-4 cursor-pointer">
+                                Dowiedz się więcej &rarr;
+                            </button>
+                        </div>
+
+                        <div class="bento-frame-inner" style="grid-template-columns: minmax(0, 1fr);">
+                            <div class="bg-paper px-5 sm:px-6 py-2.5 font-mono text-[0.875rem] font-bold uppercase tracking-wider text-inkMuted">
+                                Ostatnie wystąpienia dla:
+                            </div>
+                            <div class="bento-frame-inner grid-cols-bento-3">
+                                <div class="bg-card p-5 sm:p-6 flex flex-col justify-center">
+                                    <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-inkMuted mb-1">SEKTOR PUBLICZNY</span>
+                                    <span class="font-bold text-[1.125rem] leading-snug">Biuro Doradców ds. Klimatu</span>
+                                    <span class="text-[0.9375rem] text-inkMuted mt-0.5">Miasto Kraków</span>
+                                </div>
+                                <div class="bg-card p-5 sm:p-6 flex flex-col justify-center">
+                                    <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-inkMuted mb-1">UCZELNIA PUBLICZNA</span>
+                                    <span class="font-bold text-[1.125rem] leading-snug">UMCS</span>
+                                    <span class="text-[0.9375rem] text-inkMuted mt-0.5">Uniwersytet Marii Curie-Skłodowskiej</span>
+                                </div>
+                                <div class="bg-card p-5 sm:p-6 flex flex-col justify-center">
+                                    <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-inkMuted mb-1">UCZELNIA PUBLICZNA</span>
+                                    <span class="font-bold text-[1.125rem] leading-snug">Uniwersytet Jagielloński</span>
+                                    <span class="text-[0.9375rem] text-inkMuted mt-0.5">Wystąpienia i warsztaty</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKCJA METODA: PRZEŁĄCZNIK "OD SZUMU DO REZULTATU" -->
+            <section id="metoda" aria-label="Metoda: Od szumu do rezultatu">
+                <div class="bento-frame">
+                    <div class="bg-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div>
+                            <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikePurple block mb-1.5">
+                                METODA // PRZEŁĄCZNIK STANU
+                            </span>
+                            <h2 class="font-bold text-[1.75rem] sm:text-[2.25rem] tracking-tight leading-tight">
+                                Od szumu do rezultatu
+                            </h2>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-3 self-start lg:self-center">
+                            <span class="font-mono text-[0.875rem] font-bold uppercase text-inkMuted">Przełącz na:</span>
+                            <div class="inline-flex flex-wrap border-[1.5px] border-gridLine bg-paper p-1" role="group" aria-label="Wybierz tryb komunikacji">
+                                <button type="button" id="method-btn-default" aria-pressed="true" class="px-4 sm:px-5 py-3 font-mono text-[0.875rem] font-bold bg-ink text-paper transition-colors cursor-pointer">
+                                    Typowy stan komunikacji
+                                </button>
+                                <button type="button" id="method-btn-ireneusz" aria-pressed="false" class="px-4 sm:px-5 py-3 font-mono text-[0.875rem] font-bold bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText transition-colors cursor-pointer">
+                                    Moja propozycja
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 kafelki: pojedynczy badge [01]-[04] po lewej, wyłącznie strzałka -> po prawej na 01-03 (na 04 pusto) -->
+                    <div class="bento-frame-inner grid-cols-bento-4">
+                        <div id="method-card-1" class="step-tile bg-paper text-ink p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="step-header">
+                                    <span id="method-badge-1" class="step-badge bg-card text-ink">01</span>
+                                    <span id="method-arrow-1" class="opacity-70" aria-hidden="true">&rarr;</span>
+                                </div>
+                                <h3 id="method-title-1" class="font-bold text-[1.35rem] leading-snug mb-2.5">Brak planu rozmowy</h3>
+                                <p id="method-desc-1" class="text-[1.0625rem] opacity-90 leading-[1.68]">
+                                    Rozpoczynanie rozmów i spotkań bez określonych celów i rezultatów.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="method-card-2" class="step-tile bg-paper text-ink p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="step-header">
+                                    <span id="method-badge-2" class="step-badge bg-card text-ink">02</span>
+                                    <span id="method-arrow-2" class="opacity-70" aria-hidden="true">&rarr;</span>
+                                </div>
+                                <h3 id="method-title-2" class="font-bold text-[1.35rem] leading-snug mb-2.5">Stres i nieufność</h3>
+                                <p id="method-desc-2" class="text-[1.0625rem] opacity-90 leading-[1.68]">
+                                    Uwagi i wątpliwości odbierane personalnie, czasem jako atak na kompetencje lub wizję.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="method-card-3" class="step-tile bg-paper text-ink p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="step-header">
+                                    <span id="method-badge-3" class="step-badge bg-card text-ink">03</span>
+                                    <span id="method-arrow-3" class="opacity-70" aria-hidden="true">&rarr;</span>
+                                </div>
+                                <h3 id="method-title-3" class="font-bold text-[1.35rem] leading-snug mb-2.5">Obrona lub atak</h3>
+                                <p id="method-desc-3" class="text-[1.0625rem] opacity-90 leading-[1.68]">
+                                    Milczenie dla bezpieczeństwa lub eskalacja problemów.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="method-card-4" class="step-tile bg-paper text-ink p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="step-header">
+                                    <span id="method-badge-4" class="step-badge bg-ink text-paper">04</span>
+                                    <span id="method-arrow-4" aria-hidden="true"></span>
+                                </div>
+                                <h3 id="method-title-4" class="font-bold text-[1.35rem] leading-snug mb-2.5">Rozczarowania</h3>
+                                <p id="method-desc-4" class="text-[1.0625rem] opacity-90 leading-[1.68]">
+                                    Brak konkretnych ustaleń, a w efekcie postępu.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-card px-6 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[0.875rem]">
+                        <button type="button" id="method-quick-toggle" class="text-left font-bold text-ink hover:text-ikePurple cursor-pointer">
+                            Przełącz tryb: <span id="method-quick-label" class="underline underline-offset-4 text-ikePurple">Moja propozycja</span>
+                        </button>
+                        <button type="button" data-nav-view="about" class="app-nav-trigger text-left sm:text-right font-bold text-ikePurple hover:text-ink underline underline-offset-4 cursor-pointer shrink-0">
+                            Dowiedz się więcej o tym, jak pracuję &rarr;
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKCJA BAZA WIEDZY #ADVIKE (KARUZELA 3 KART + FILTRY) -->
+            <section id="advike" aria-label="Baza wiedzy #advike">
+                <div class="bento-frame">
+                    <div class="bg-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                        <div>
+                            <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikePurple block mb-1.5">
+                                BAZA WIEDZY // PUBLIKACJE // NOTATKI
+                            </span>
+                            <h2 class="font-bold text-[1.75rem] sm:text-[2.25rem] tracking-tight leading-tight">
+                                Baza wiedzy <span class="bg-ikeGreen text-ikeGreenText px-2.5 border-[1.5px] border-gridLine">#advike</span>
+                            </h2>
+                        </div>
+                        <div class="flex items-center gap-3 self-start lg:self-end">
+                            <span id="carousel-counter" class="font-mono text-[0.875rem] font-bold px-4 py-2.5 border-[1.5px] border-gridLine bg-paper">1-3 z 6</span>
+                            <button type="button" id="carousel-prev" aria-label="Poprzednie artykuły" class="swiss-shift px-4 py-2.5 border-[1.5px] border-gridLine bg-paper hover:bg-ikeGreen hover:text-ikeGreenText font-mono text-[0.875rem] font-bold disabled:opacity-35 disabled:pointer-events-none cursor-pointer">&larr;</button>
+                            <button type="button" id="carousel-next" aria-label="Następne artykuły" class="swiss-shift px-4 py-2.5 border-[1.5px] border-gridLine bg-paper hover:bg-ikeGreen hover:text-ikeGreenText font-mono text-[0.875rem] font-bold disabled:opacity-35 disabled:pointer-events-none cursor-pointer">&rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- 4 filtry problemowe -->
+                    <div class="bento-frame-inner grid-cols-bento-4" role="tablist" aria-label="Filtry bazy wiedzy #advike">
+                        <button type="button" data-filter="all" class="filter-tab px-4 py-4 font-mono text-[0.875rem] font-bold bg-ikePurple text-white text-left sm:text-center transition-colors cursor-pointer">Wszystko</button>
+                        <button type="button" data-filter="komunikaty" class="filter-tab px-4 py-4 font-mono text-[0.875rem] font-bold bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText text-left sm:text-center transition-colors cursor-pointer">Skuteczne komunikaty</button>
+                        <button type="button" data-filter="wystapienia" class="filter-tab px-4 py-4 font-mono text-[0.875rem] font-bold bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText text-left sm:text-center transition-colors cursor-pointer">Wystąpienia</button>
+                        <button type="button" data-filter="gamifikacja" class="filter-tab px-4 py-4 font-mono text-[0.875rem] font-bold bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText text-left sm:text-center transition-colors cursor-pointer">Gamifikacja</button>
+                    </div>
+
+                    <!-- 3 karty obok siebie -->
+                    <div id="carousel-cards-container" class="bento-frame-inner grid-cols-bento-3"></div>
+                </div>
+            </section>
+
+            <!-- ZGAMIFIKOWANY SEJF #ADVIKE ("SKARBIEC NARZĘDZI #ADVIKE") -->
+            <section id="skarbiec" aria-label="Skarbiec narzędzi #advike">
+                <div class="bento-frame">
+                    <div class="bento-frame-inner grid-cols-bento-2">
+                        <!-- Lewa kolumna -->
+                        <div class="bg-card p-6 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <div class="inline-flex items-center gap-2 font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikePurple mb-4">
+                                    <span class="px-2.5 py-0.5 bg-ikeGreen text-ikeGreenText border-[1.5px] border-gridLine">PDF // 1 STRONA</span>
+                                    <span>SKARBIEC NARZĘDZI #ADVIKE</span>
+                                </div>
+                                <h2 class="font-bold text-[1.75rem] sm:text-[2.125rem] tracking-tight leading-tight mb-4">
+                                    Checklista przygotowania do trudnej rozmowy
+                                </h2>
+                                <p class="text-[1.0625rem] text-ink leading-[1.68] mb-6">
+                                    Konkretny, 1-stronicowy arkusz operacyjny do wykorzystania na 10 minut przed ważnym spotkaniem, negocjacjami lub wystąpieniem.
+                                </p>
+                                <ul class="space-y-3 text-[1rem] text-ink border-t-[1.5px] border-gridLine pt-5">
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono font-bold text-ikePurple">01.</span>
+                                        <span>Określenie celu rozmowy i kryterium sukcesu przed startem.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono font-bold text-ikePurple">02.</span>
+                                        <span>Mapa interesów i możliwych obaw po stronie odbiorcy.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono font-bold text-ikePurple">03.</span>
+                                        <span>Filtr oddzielający potwierdzone fakty od interpretacji.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mt-6 pt-4 border-t-[1.5px] border-gridLine font-mono text-[0.875rem] text-inkMuted">
+                                Odblokuj sejf po prawej stronie, aby otrzymać checklistę PDF na e-mail służbowy.
+                            </div>
+                        </div>
+
+                        <!-- Prawa kolumna: Tarcza SVG sejfu -->
+                        <div class="bg-paper p-6 sm:p-10 flex flex-col justify-between">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                                <span id="vault-badge" class="px-3 py-1 bg-ink text-paper font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine">ZAMEK ZABLOKOWANY</span>
+                                <div class="flex items-center gap-1.5 font-mono text-[0.875rem] font-bold">
+                                    <span id="vault-pin-1" class="px-2 py-0.5 border-[1.5px] border-gridLine bg-card text-inkMuted">01</span>
+                                    <span id="vault-pin-2" class="px-2 py-0.5 border-[1.5px] border-gridLine bg-card text-inkMuted">02</span>
+                                    <span id="vault-pin-3" class="px-2 py-0.5 border-[1.5px] border-gridLine bg-card text-inkMuted">03</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center my-4">
+                                <button type="button" id="vault-dial-trigger" aria-label="Kliknij tarczę sejfu 3 razy, aby odblokować" class="cursor-pointer">
+                                    <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+                                        <rect x="4" y="4" width="172" height="172" style="fill: var(--bg-card); stroke: var(--line);" stroke-width="3"/>
+                                        <polygon points="90,8 82,22 98,22" style="fill: var(--brand-purple);"/>
+                                        <circle cx="90" cy="90" r="68" fill="none" style="stroke: var(--svg-ring-bg);" stroke-width="6"/>
+                                        <circle id="vault-progress-ring" cx="90" cy="90" r="68" fill="none" style="stroke: var(--brand-purple);" stroke-width="6" stroke-dasharray="427.26" stroke-dashoffset="427.26" transform="rotate(-90 90 90)"/>
+                                        <g id="vault-dial-rotor" style="transform-origin: 90px 90px; transform: rotate(0deg);">
+                                            <circle cx="90" cy="90" r="56" style="fill: var(--bg-paper); stroke: var(--line);" stroke-width="3"/>
+                                            <line x1="90" y1="34" x2="90" y2="48" style="stroke: var(--brand-purple);" stroke-width="5"/>
+                                            <line x1="90" y1="132" x2="90" y2="146" style="stroke: var(--line);" stroke-width="2.5"/>
+                                            <line x1="34" y1="90" x2="48" y2="90" style="stroke: var(--line);" stroke-width="2.5"/>
+                                            <line x1="132" y1="90" x2="146" y2="90" style="stroke: var(--line);" stroke-width="2.5"/>
+                                        </g>
+                                        <circle cx="90" cy="90" r="30" fill="#121212"/>
+                                        <text id="vault-dial-readout" x="90" y="95" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="700" fill="#3AD094">3.5s</text>
+                                    </svg>
+                                </button>
+                                <span class="font-mono text-[0.875rem] font-semibold text-inkMuted mt-2.5 text-center">
+                                    Alternatywa: kliknij bezpośrednio w tarczę (<span id="vault-click-counter">0/3</span>)
+                                </span>
+                            </div>
+
+                            <div id="vault-locked-controls" class="mt-4">
+                                <button type="button" id="vault-hold-btn" class="hold-vault-btn relative w-full min-h-[3.75rem] border-[1.5px] border-gridLine bg-card overflow-hidden cursor-pointer flex items-center justify-between px-4 sm:px-5 font-mono text-[0.875rem] font-bold text-ink">
+                                    <span id="vault-hold-fill" class="absolute inset-y-0 left-0 bg-ikePurple pointer-events-none" style="width: 0%;"></span>
+                                    <span class="relative z-10 flex items-center justify-between gap-2 w-full pointer-events-none">
+                                        <span>Przytrzymaj 3,5 s, aby otworzyć</span>
+                                        <span id="vault-hold-timer" class="px-2.5 py-1 bg-ink text-paper text-[0.875rem] shrink-0">3.5s</span>
+                                    </span>
+                                    <span id="vault-hold-overlay" class="absolute inset-0 z-20 flex items-center justify-between gap-2 px-4 sm:px-5 text-white pointer-events-none" style="clip-path: inset(0 100% 0 0);">
+                                        <span>Otwieranie skarbca...</span>
+                                        <span id="vault-hold-timer-active" class="px-2.5 py-1 bg-white text-black text-[0.875rem] shrink-0">3.5s</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div id="vault-unlocked-controls" class="hidden mt-4 space-y-4">
+                                <form id="vault-email-form" class="flex flex-col sm:flex-row gap-3" novalidate>
+                                    <label for="vault-email-input" class="sr-only">Służbowy adres e-mail</label>
+                                    <input type="email" id="vault-email-input" required placeholder="imie@organizacja.pl" class="flex-1 px-4 py-3.5 bg-card text-ink border-[1.5px] border-gridLine text-[1rem]">
+                                    <button type="submit" class="swiss-shift px-5 py-3.5 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine cursor-pointer shrink-0">Odbierz PDF &rarr;</button>
+                                </form>
+                                <div id="vault-checklist-result" class="hidden p-4 border-[1.5px] border-gridLine bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold">
+                                    Checklista została przygotowana do pobrania i wysłana na podany adres e-mail.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKCJA WARSZTATY (MATRYCA BENTO — BEZ SLUGÓW URL) -->
+            <section id="warsztaty" aria-label="Warsztaty zamknięte dla organizacji">
+                <div class="bento-frame">
+                    <div class="bento-frame-inner grid-cols-bento-workshops">
+                        <div class="surface-inv p-6 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <div class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikeGreen mb-4">WARSZTATY ZAMKNIĘTE</div>
+                                <h2 class="font-bold text-[1.875rem] sm:text-[2.25rem] leading-tight tracking-tight mb-5">
+                                    Warsztaty na zamówienie dla organizacji
+                                </h2>
+                                <p class="text-[1.0625rem] opacity-90 leading-[1.68] mb-6">
+                                    Każdy program dopasowuję bezpośrednio do wyzwań, specyfiki branży oraz dostępnego czasu zespołu.
+                                </p>
+                            </div>
+                            <a href="#kontakt" class="swiss-shift block w-full py-4 px-5 bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center">
+                                Zapytaj o termin &rarr;
+                            </a>
+                        </div>
+
+                        <div class="bento-frame-inner" style="grid-template-columns: minmax(0, 1fr);">
+                            <!-- Pas 1 -->
+                            <article class="bg-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                                <div class="max-w-xl">
+                                    <div class="mb-3">
+                                        <span class="inline-block px-2.5 py-0.5 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine">01 // WIODĄCY</span>
+                                    </div>
+                                    <h3 class="font-bold text-[1.5rem] tracking-tight mb-2">Pryzmat informacji</h3>
+                                    <p class="text-[1.0625rem] text-inkMuted leading-[1.68]">
+                                        Dzięki temu warsztatowi uczestnicy uczą się diagnozować i redukować szum informacyjny. Pokazuję w nim, jak adaptować komunikaty, zwiększając ich skuteczność, oraz jak świadomie zarządzać informacją pod presją.
+                                    </p>
+                                </div>
+                                <button type="button" data-workshop-id="pryzmat" class="workshop-preview-btn swiss-shift shrink-0 px-5 py-4 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine cursor-pointer">
+                                    Zobacz program warsztatu &rarr;
+                                </button>
+                            </article>
+
+                            <!-- Pas 2 -->
+                            <article class="bg-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                                <div class="max-w-xl">
+                                    <div class="mb-3">
+                                        <span class="inline-block px-2.5 py-0.5 bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine">02 // ORGANIZACJE</span>
+                                    </div>
+                                    <h3 class="font-bold text-[1.5rem] tracking-tight mb-2">Wyzwania komunikacyjne</h3>
+                                    <p class="text-[1.0625rem] text-inkMuted leading-[1.68]">
+                                        To zestaw wybranych ćwiczeń, które pozwalają wyeliminować powszechne problemy ciągów informacji w dużych organizacjach. Skupiamy się na precyzji, usuwaniu niepewności oraz realiach pracy w zespołach międzynarodowych, międzykulturowych i wielopokoleniowych.
+                                    </p>
+                                </div>
+                                <button type="button" data-workshop-id="wyzwania" class="workshop-preview-btn swiss-shift shrink-0 px-5 py-4 bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine cursor-pointer">
+                                    Zobacz program warsztatu &rarr;
+                                </button>
+                            </article>
+
+                            <!-- Pas 3 -->
+                            <article class="bg-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                                <div class="max-w-xl">
+                                    <div class="mb-3">
+                                        <span class="inline-block px-2.5 py-0.5 bg-ink text-paper font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine">03 // NARZĘDZIE</span>
+                                    </div>
+                                    <h3 class="font-bold text-[1.5rem] tracking-tight mb-2">LinkedIn to RPG</h3>
+                                    <p class="text-[1.0625rem] text-inkMuted leading-[1.68]">
+                                        Autorski warsztat poświęcony skutecznemu korzystaniu z serwisu LinkedIn. Moim zdaniem to jeden z najmniej zrozumianych portali w internecie, a jednocześnie jedno z najskuteczniejszych narzędzi w życiu zawodowym.
+                                    </p>
+                                </div>
+                                <button type="button" data-workshop-id="linkedin" class="workshop-preview-btn swiss-shift shrink-0 px-5 py-4 bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine cursor-pointer">
+                                    Zobacz program warsztatu &rarr;
+                                </button>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKCJA KONTAKT -->
+            <section id="kontakt" aria-label="Kontakt bezpośredni">
+                <div class="bento-frame">
+                    <div class="bento-frame-inner grid-cols-bento-contact">
+                        <div class="surface-inv p-6 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikeGreen block mb-3">KONTAKT BEZPOŚREDNI</span>
+                                <h2 class="font-bold text-[1.875rem] sm:text-[2.25rem] tracking-tight leading-tight mb-4">Porozmawiajmy o konkretach</h2>
+                                <p class="text-[1.0625rem] opacity-90 leading-[1.68] mb-8">
+                                    Planujesz warsztat zamknięty dla organizacji, wystąpienie na wydarzeniu lub konsultację? Napisz lub umów krótką rozmowę.
+                                </p>
+                                <div class="space-y-3.5">
+                                    <button type="button" id="copy-email-btn" data-email="kontakt@igluski.pl" class="swiss-shift w-full px-5 py-4 bg-paper text-ink hover:bg-ikePurple hover:text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center cursor-pointer">
+                                        Skopiuj e-mail (kontakt@igluski.pl)
+                                    </button>
+                                    <button type="button" id="open-call-modal-btn" class="swiss-shift w-full px-5 py-4 bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center cursor-pointer">
+                                        Umów 15-min rozmowę &rarr;
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-8 pt-5 border-t border-gridLine flex flex-wrap items-center justify-between gap-2 font-mono text-[0.875rem]">
+                                <span class="opacity-75">LINKEDIN // I.GLUSKI</span>
+                                <a href="https://www.linkedin.com/in/i-gluski" target="_blank" rel="noopener noreferrer" class="text-ikeGreen hover:underline underline-offset-4 font-bold">Profil &rarr;</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-card p-6 sm:p-10">
+                            <form id="b2b-contact-form" class="space-y-5" novalidate>
+                                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-[1.5px] border-gridLine font-mono text-[0.875rem] font-bold">
+                                    <span>FORMULARZ B2B</span>
+                                    <span class="px-2.5 py-0.5 bg-ikeGreen text-ikeGreenText border-[1.5px] border-gridLine">ODPOWIEDŹ W 24H</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="contact-name" class="block font-mono text-[0.875rem] font-bold uppercase mb-2">Imię i nazwisko *</label>
+                                        <input type="text" id="contact-name" required placeholder="Jan Nowak" class="w-full px-4 py-3.5 bg-paper text-ink border-[1.5px] border-gridLine text-[1rem]">
+                                    </div>
+                                    <div>
+                                        <label for="contact-email" class="block font-mono text-[0.875rem] font-bold uppercase mb-2">E-mail służbowy *</label>
+                                        <input type="email" id="contact-email" required placeholder="jan@organizacja.pl" class="w-full px-4 py-3.5 bg-paper text-ink border-[1.5px] border-gridLine text-[1rem]">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="contact-topic" class="block font-mono text-[0.875rem] font-bold uppercase mb-2">Temat</label>
+                                    <select id="contact-topic" class="w-full px-4 py-3.5 bg-paper text-ink border-[1.5px] border-gridLine text-[1rem] font-medium">
+                                        <option value="Warsztat dla zespołu">Warsztat dla zespołu</option>
+                                        <option value="Wystąpienie na wydarzeniu">Wystąpienie na wydarzeniu</option>
+                                        <option value="Konsultacja">Konsultacja</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="contact-message" class="block font-mono text-[0.875rem] font-bold uppercase mb-2">Wiadomość *</label>
+                                    <textarea id="contact-message" rows="4" required placeholder="Opisz krótko wyzwanie lub kontekst zespołu..." class="w-full px-4 py-3.5 bg-paper text-ink border-[1.5px] border-gridLine text-[1rem]"></textarea>
+                                </div>
+                                <button type="submit" class="swiss-shift w-full py-4 px-6 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine cursor-pointer">
+                                    Wyślij zapytanie &rarr;
+                                </button>
+                                <div id="contact-form-feedback" class="hidden p-4 border-[1.5px] border-gridLine font-mono text-[0.875rem] font-bold"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- WIDOK B: "O MNIE" (#view-about)                                       -->
+    <!-- ===================================================================== -->
+    <section id="view-about" aria-label="O mnie: Ireneusz Głuski" class="hidden py-6 sm:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-12">
+            <div class="bento-frame">
+                <div class="bg-card px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[0.875rem]">
+                    <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+                        <button type="button" data-nav-view="home" class="app-nav-trigger text-inkMuted hover:text-ikePurple underline underline-offset-4 cursor-pointer">Start</button>
+                        <span class="opacity-45">/</span>
+                        <span class="font-bold text-ink">O mnie</span>
+                    </nav>
+                    <button type="button" data-nav-view="home" class="app-nav-trigger swiss-shift px-4 py-2 bg-paper text-ink border-[1.5px] border-gridLine font-bold hover:bg-ikeGreen hover:text-ikeGreenText cursor-pointer">&larr; Strona główna</button>
+                </div>
+            </div>
+
+            <div class="bento-frame">
+                <div class="bento-frame-inner grid-cols-bento-2">
+                    <div class="bg-card p-6 sm:p-10">
+                        <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikePurple block mb-3">O MNIE // IRENEUSZ GŁUSKI</span>
+                        <h1 class="font-bold text-[2rem] sm:text-[2.5rem] leading-[1.12] tracking-tight mb-6">
+                            Zamieniam biernych odbiorców w zaangażowanych uczestników
+                        </h1>
+                        <div class="space-y-4 text-[1.0625rem] sm:text-[1.125rem] text-ink leading-[1.68]">
+                            <p>
+                                Projektuję gry i warsztaty oraz facylituję procesy wewnątrz organizacji. Mój cel to zamienianie biernych odbiorców w zaangażowanych uczestników, którym praca ze mną przyniesie bezpośrednie korzyści. W mojej pracy pokazuję, jak mechaniki znane z gier mogą wspierać wyniki jednostki oraz realną zmianę organizacyjną i społeczną. Interesuje mnie to, co dzieje się między ludźmi. Jak zaczynają rozmowy, co sprawia, że chcą je kontynuować i kiedy przeradza się to we współpracę. Najchętniej pracuję w formie warsztatów lub programów zmian, skupiając się na praktyce, a wspierającą teorię dostarczam w międzyczasie. Ze mną uczestnicy uczą się pytając, rozmawiając, działając i testując rozwiązania w oparciu o znany sobie kontekst i codzienne sytuacje.
+                            </p>
+                            <p>
+                                Moje doświadczenie obejmuje rozwój biznesu, marketing, budowanie społeczności oraz pracę w środowisku międzynarodowym. Pracowałem w wielu sektorach, dzięki czemu nauczyłem się tworzyć narzędzia uniwersalne, których siłą jest adaptacja do uczestników.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bento-frame-inner" style="grid-template-columns: minmax(0, 1fr);">
+                        <div class="bg-paper p-6 sm:p-8 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="font-mono text-[0.875rem] font-bold text-ikePurple block mb-1">ZDJĘCIE W AKCJI // 01</span>
+                                <h2 class="font-bold text-[1.35rem]">Na scenie</h2>
+                                <p class="text-[0.9375rem] text-inkMuted mt-1">Slot na zdjęcie z wystąpienia konferencyjnego lub akademickiego.</p>
+                            </div>
+                            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Slot na zdjęcie: Na scenie">
+                                <rect x="3" y="3" width="104" height="104" style="fill: var(--bg-card); stroke: var(--line);" stroke-width="3"/>
+                                <rect x="16" y="72" width="78" height="24" style="fill: var(--brand-purple); stroke: var(--line);" stroke-width="2.5"/>
+                                <circle cx="55" cy="40" r="16" style="fill: var(--brand-green); stroke: var(--line);" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <div class="bg-paper p-6 sm:p-8 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="font-mono text-[0.875rem] font-bold text-ikeGreenText bg-ikeGreen px-2 py-0.5 inline-block mb-1">ZDJĘCIE W AKCJI // 02</span>
+                                <h2 class="font-bold text-[1.35rem]">Sala warsztatowa</h2>
+                                <p class="text-[0.9375rem] text-inkMuted mt-1">Slot na zdjęcie z pracy grupowej i facylitacji procesów.</p>
+                            </div>
+                            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Slot na zdjęcie: Sala warsztatowa">
+                                <rect x="3" y="3" width="104" height="104" style="fill: var(--bg-card); stroke: var(--line);" stroke-width="3"/>
+                                <rect x="16" y="20" width="34" height="28" style="fill: var(--brand-green); stroke: var(--line);" stroke-width="2.5"/>
+                                <rect x="60" y="20" width="34" height="28" style="fill: var(--bg-paper); stroke: var(--line);" stroke-width="2.5"/>
+                                <rect x="16" y="58" width="78" height="32" style="fill: var(--brand-purple); stroke: var(--line);" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-frame">
+                <div class="surface-inv p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <span class="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-ikeGreen block mb-2">KOLEJNY KROK</span>
+                        <h2 class="font-bold text-[1.75rem] sm:text-[2rem] tracking-tight">Sprawdź dostępne warsztaty lub napisz bezpośrednio</h2>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+                        <a href="#warsztaty" data-nav-view="home" data-scroll-target="#warsztaty" class="app-nav-trigger swiss-shift px-6 py-4 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center">Zobacz warsztaty &rarr;</a>
+                        <a href="#kontakt" data-nav-view="home" data-scroll-target="#kontakt" class="app-nav-trigger swiss-shift px-6 py-4 bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center">Kontakt &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="grid-2">
-      <article class="bento card">
-        <span class="tag">[01] WARSZTATY I SYMULACJE</span>
-        <h2>Praca na realnych scenariuszach</h2>
-        <p>
-          Zamiast teorii z podręczników, zespoły testują w praktyce, jak informacja zmienia się
-          pod wpływem ról, presji i skrótów myślowych. Każdy warsztat dostosowuję do wyzwań danej grupy.
-        </p>
-      </article>
-      <article class="bento card">
-        <span class="tag">[02] #ADVIKE / KOMUNIKACJA</span>
-        <h2>Narzędzia gotowe do użycia</h2>
-        <p>
-          Proste schematy przygotowania do trudnych rozmów, mapy wpływów i materiały,
-          do których można wrócić w 15 minut przed ważnym spotkaniem.
-        </p>
-      </article>
+    <!-- ===================================================================== -->
+    <!-- WIDOK C: ARTYKUŁ #ADVIKE (#view-article)                              -->
+    <!-- ===================================================================== -->
+    <section id="view-article" aria-label="Artykuł #advike" class="hidden py-6 sm:py-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
+            <div class="bento-frame">
+                <div class="bg-card px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[0.875rem]">
+                    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-nav-view="home" class="app-nav-trigger text-inkMuted hover:text-ikePurple underline underline-offset-4 cursor-pointer">Start</button>
+                        <span class="opacity-45">/</span>
+                        <button type="button" data-nav-view="home" data-scroll-target="#advike" class="app-nav-trigger text-inkMuted hover:text-ikePurple underline underline-offset-4 cursor-pointer">#advike</button>
+                        <span class="opacity-45">/</span>
+                        <span id="article-breadcrumb-title" class="font-bold text-ink">Artykuł</span>
+                    </nav>
+                    <button type="button" data-nav-view="home" data-scroll-target="#advike" class="app-nav-trigger swiss-shift px-4 py-2 bg-paper text-ink border-[1.5px] border-gridLine font-bold hover:bg-ikeGreen hover:text-ikeGreenText cursor-pointer">&larr; Wróć do #advike</button>
+                </div>
+
+                <article class="bg-card p-6 sm:p-10">
+                    <div class="flex flex-wrap items-center gap-2.5 font-mono text-[0.875rem] font-bold mb-4">
+                        <span id="article-format-badge" class="px-2.5 py-0.5 bg-ikePurple text-white border-[1.5px] border-gridLine">#advike</span>
+                        <span id="article-category-label" class="text-inkMuted uppercase">SKUTECZNE KOMUNIKATY</span>
+                    </div>
+                    <h1 id="article-full-title" class="font-bold text-[1.875rem] sm:text-[2.375rem] leading-tight tracking-tight mb-6">Tytuł</h1>
+                    <div id="article-full-body" class="space-y-4 text-[1.0625rem] sm:text-[1.125rem] text-ink leading-[1.68]"></div>
+                </article>
+
+                <div class="bg-paper p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div>
+                        <span class="font-mono text-[0.875rem] font-bold uppercase text-ikePurple block mb-1">POWIĄZANY WARSZTAT</span>
+                        <h2 id="article-related-workshop-title" class="font-bold text-[1.35rem]">Pryzmat informacji</h2>
+                    </div>
+                    <a href="#warsztaty" data-nav-view="home" data-scroll-target="#warsztaty" class="app-nav-trigger swiss-shift shrink-0 px-5 py-4 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center">Zobacz warsztaty &rarr;</a>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="bento vault">
-      <div>
-        <span class="tag" style="color: var(--green);">SEJF NARZĘDZI // PDF / DRUK</span>
-        <h2>Karta przygotowania do ważnej rozmowy (A4)</h2>
-        <p>
-          1-stronicowy arkusz do druku lub wypełnienia cyfrowo. Pomaga uporządkować fakty,
-          nastawienie, strefę wpływu oraz plan z przyciskiem pauzy przed spotkaniem.
-        </p>
-      </div>
-      <a href="/karta-przygotowania-a4.html" class="btn" style="background: var(--green); color: #121212 !important;">
-        Otwórz kartę A4
-      </a>
-    </section>
+    <!-- MODAL PODGLĄDU WARSZTATU / ROZMOWY -->
+    <div id="info-modal" class="hidden fixed inset-0 z-[120] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-paper border-[2px] border-gridLine max-w-xl w-full p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between gap-4 pb-3 border-b-[1.5px] border-gridLine font-mono text-[0.875rem] font-bold">
+                <span id="modal-kicker" class="text-ikePurple uppercase">PROGRAM WARSZTATU</span>
+                <button type="button" id="close-info-modal" class="px-3 py-1 bg-ink text-paper cursor-pointer">ZAMKNIJ [&times;]</button>
+            </div>
+            <h3 id="modal-title" class="font-bold text-[1.75rem] tracking-tight leading-tight"></h3>
+            <p id="modal-body" class="text-[1.0625rem] text-ink leading-[1.68]"></p>
+            <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                <a href="#kontakt" id="modal-primary-cta" class="swiss-shift flex-1 py-4 px-5 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center">Zapytaj o termin &rarr;</a>
+                <button type="button" id="modal-secondary-close" class="py-4 px-5 bg-card text-ink font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine cursor-pointer">Wróć</button>
+            </div>
+        </div>
+    </div>
 
-    <footer id="kontakt" class="bento footer">
-      <div>
-        <strong>Kontakt:</strong> kontakt@igluski.pl
-        <button class="btn btn-ghost" style="padding: 4px 10px; font-size: 11px; margin-left: 8px;" onclick="copyMail()">Kopiuj e-mail</button>
-        <span id="copy-msg" class="copy-msg">Skopiowano</span>
-      </div>
-      <div>© 2026 Ireneusz Głuski • igluski.pl</div>
+    <!-- STOPKA -->
+    <footer class="surface-inv border-t-[1.5px] border-gridLine py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[0.875rem]">
+            <div>&copy; 2026 IRENEUSZ GŁUSKI // IGLUSKI.PL // #ADVIKE</div>
+            <div class="flex items-center gap-4">
+                <button type="button" data-nav-view="about" class="app-nav-trigger hover:underline underline-offset-4 cursor-pointer">O mnie</button>
+                <span class="opacity-45">|</span>
+                <a href="#start" data-nav-view="home" data-scroll-target="#start" class="app-nav-trigger hover:underline underline-offset-4">Góra strony &uarr;</a>
+            </div>
+        </div>
     </footer>
-  </div>
 
-  <script>
-    function copyMail() {
-      navigator.clipboard.writeText('kontakt@igluski.pl');
-      const msg = document.getElementById('copy-msg');
-      msg.style.display = 'inline';
-      setTimeout(() => { msg.style.display = 'none'; }, 2000);
-    }
-  </script>
+    <script>
+        (function () {
+            const rootEl = document.documentElement;
+            const liveRegion = document.getElementById('a11y-live-region');
+
+            function announce(msg) {
+                if (!liveRegion) return;
+                liveRegion.textContent = '';
+                setTimeout(() => { liveRegion.textContent = msg; }, 30);
+            }
+
+            // 1. DOSTĘPNOŚĆ: MOTYW & SKALA CZCIONKI
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            const themeMobileBtn = document.getElementById('theme-toggle-mobile-btn');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+            const themeLabelMobile = document.getElementById('theme-label-mobile');
+
+            function applyTheme(theme) {
+                const isDark = theme === 'dark';
+                rootEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                try { localStorage.setItem('igluski_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+                if (themeBtn) themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                if (themeIcon) themeIcon.innerHTML = isDark ? '&#9728;' : '&#9789;';
+                if (themeLabel) themeLabel.textContent = isDark ? 'Ciemny' : 'Jasny';
+                if (themeLabelMobile) themeLabelMobile.textContent = isDark ? 'Ciemny' : 'Jasny';
+            }
+
+            function toggleTheme() {
+                applyTheme((rootEl.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark');
+            }
+
+            if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+            if (themeMobileBtn) themeMobileBtn.addEventListener('click', toggleTheme);
+
+            const scaleBtns = document.querySelectorAll('.font-scale-btn');
+            function applyScale(scale) {
+                const valid = (scale === '100' || scale === '112' || scale === '125') ? scale : '100';
+                rootEl.setAttribute('data-font-scale', valid);
+                try { localStorage.setItem('igluski_font_scale', valid); } catch (e) {}
+                scaleBtns.forEach((b) => {
+                    const active = b.dataset.scale === valid;
+                    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    if (active) {
+                        b.classList.add('bg-ink', 'text-paper');
+                        b.classList.remove('bg-card', 'text-ink');
+                    } else {
+                        b.classList.remove('bg-ink', 'text-paper');
+                        b.classList.add('bg-card', 'text-ink');
+                    }
+                });
+            }
+            scaleBtns.forEach((b) => b.addEventListener('click', () => applyScale(b.dataset.scale)));
+
+            applyTheme(rootEl.getAttribute('data-theme') || 'light');
+            applyScale(rootEl.getAttribute('data-font-scale') || '100');
+
+            // 2. NAWIGACJA MIĘDZY 3 WIDOKAMI
+            const viewHome = document.getElementById('view-home');
+            const viewAbout = document.getElementById('view-about');
+            const viewArticle = document.getElementById('view-article');
+            const navBtnAbout = document.getElementById('nav-btn-about');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            const mobileToggle = document.getElementById('mobile-menu-toggle');
+
+            function showView(name, scrollTarget = null) {
+                viewHome.classList.add('hidden');
+                viewAbout.classList.add('hidden');
+                viewArticle.classList.add('hidden');
+                if (navBtnAbout) navBtnAbout.classList.remove('bg-ikeGreen', 'text-ikeGreenText', 'font-bold');
+
+                if (name === 'about') {
+                    viewAbout.classList.remove('hidden');
+                    if (navBtnAbout) navBtnAbout.classList.add('bg-ikeGreen', 'text-ikeGreenText', 'font-bold');
+                } else if (name === 'article') {
+                    viewArticle.classList.remove('hidden');
+                } else {
+                    viewHome.classList.remove('hidden');
+                }
+                window.scrollTo(0, 0);
+                if (scrollTarget) {
+                    setTimeout(() => {
+                        const el = document.querySelector(scrollTarget);
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }, 40);
+                }
+            }
+
+            document.querySelectorAll('.app-nav-trigger').forEach((el) => {
+                el.addEventListener('click', (e) => {
+                    const view = el.dataset.navView;
+                    if (!view) return;
+                    e.preventDefault();
+                    mobileDrawer.classList.add('hidden');
+                    mobileToggle.setAttribute('aria-expanded', 'false');
+                    showView(view, el.dataset.scrollTarget || null);
+                });
+            });
+
+            mobileToggle.addEventListener('click', () => {
+                const open = mobileDrawer.classList.contains('hidden');
+                mobileDrawer.classList.toggle('hidden');
+                mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+
+            const langBar = document.getElementById('lang-notice-bar');
+            [document.getElementById('lang-switch-btn'), document.getElementById('lang-switch-mobile-btn')].forEach((b) => {
+                if (b) b.addEventListener('click', () => {
+                    mobileDrawer.classList.add('hidden');
+                    langBar.classList.remove('hidden');
+                });
+            });
+            document.getElementById('close-lang-notice').addEventListener('click', () => langBar.classList.add('hidden'));
+
+            // 3. METODA: PRZEŁĄCZNIK (PO LEWEJ [01]-[04], PO PRAWEJ TYLKO STRZAŁKA NA 01-03)
+            let currentMethodMode = 'default';
+            const methodData = {
+                default: {
+                    nextLabel: 'Moja propozycja',
+                    cards: [
+                        { badge: '01', title: 'Brak planu rozmowy', desc: 'Rozpoczynanie rozmów i spotkań bez określonych celów i rezultatów.', cardClass: 'bg-paper text-ink', badgeClass: 'bg-card text-ink border-gridLine' },
+                        { badge: '02', title: 'Stres i nieufność', desc: 'Uwagi i wątpliwości odbierane personalnie, czasem jako atak na kompetencje lub wizję.', cardClass: 'bg-paper text-ink', badgeClass: 'bg-card text-ink border-gridLine' },
+                        { badge: '03', title: 'Obrona lub atak', desc: 'Milczenie dla bezpieczeństwa lub eskalacja problemów.', cardClass: 'bg-paper text-ink', badgeClass: 'bg-card text-ink border-gridLine' },
+                        { badge: '04', title: 'Rozczarowania', desc: 'Brak konkretnych ustaleń, a w efekcie postępu.', cardClass: 'bg-paper text-ink', badgeClass: 'bg-ink text-paper border-gridLine' }
+                    ]
+                },
+                ireneusz: {
+                    nextLabel: 'Typowy stan komunikacji',
+                    cards: [
+                        { badge: '01', title: 'Jasny plan', desc: 'Wiesz, kto uczestniczy w rozmowie, jakie cele mają uczestnicy i masz jasną wizję dostępnych opcji ich osiągnięcia.', cardClass: 'bg-card text-ink', badgeClass: 'bg-ikePurple text-white border-gridLine' },
+                        { badge: '02', title: 'Wspólny cel', desc: 'Podchodzisz do komunikacji z zaufaniem do zespołu. Każdy z was chce tego samego sukcesu, kwestia znalezienia optymalnej drogi.', cardClass: 'bg-card text-ink', badgeClass: 'bg-ikePurple text-white border-gridLine' },
+                        { badge: '03', title: 'Dopasowanie', desc: 'Dostosowujesz komunikację do odbiorcy, ułatwiając zrozumienie swojego punktu widzenia i planu.', cardClass: 'bg-ikePurple text-white', badgeClass: 'bg-black text-white border-white' },
+                        { badge: '04', title: 'Wymierne wyniki', desc: 'Osiągasz najlepszy możliwy rezultat dzięki usprawnionej komunikacji.', cardClass: 'bg-ikeGreen text-ikeGreenText', badgeClass: 'bg-white text-black border-gridLine' }
+                    ]
+                }
+            };
+
+            const btnDef = document.getElementById('method-btn-default');
+            const btnIre = document.getElementById('method-btn-ireneusz');
+            const quickLabel = document.getElementById('method-quick-label');
+
+            function renderMethod(mode) {
+                currentMethodMode = mode;
+                const state = methodData[mode];
+                if (mode === 'ireneusz') {
+                    btnIre.className = 'px-4 sm:px-5 py-3 font-mono text-[0.875rem] font-bold bg-ikePurple text-white transition-colors cursor-pointer';
+                    btnDef.className = 'px-4 sm:px-5 py-3 font-mono text-[0.875rem] font-bold bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText transition-colors cursor-pointer';
+                    btnIre.setAttribute('aria-pressed', 'true');
+                    btnDef.setAttribute('aria-pressed', 'false');
+                } else {
+                    btnDef.className = 'px-4 sm:px-5 py-3 font-mono text-[0.875rem] font-bold bg-ink text-paper transition-colors cursor-pointer';
+                    btnIre.className = 'px-4 sm:px-5 py-3 font-mono text-[0.875rem] font-bold bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText transition-colors cursor-pointer';
+                    btnDef.setAttribute('aria-pressed', 'true');
+                    btnIre.setAttribute('aria-pressed', 'false');
+                }
+                quickLabel.textContent = state.nextLabel;
+
+                state.cards.forEach((item, idx) => {
+                    const n = idx + 1;
+                    document.getElementById(`method-card-${n}`).className = `step-tile p-6 sm:p-7 flex flex-col justify-between ${item.cardClass}`;
+                    const badgeEl = document.getElementById(`method-badge-${n}`);
+                    badgeEl.className = `step-badge ${item.badgeClass}`;
+                    badgeEl.textContent = item.badge;
+                    document.getElementById(`method-arrow-${n}`).innerHTML = idx < 3 ? '&rarr;' : '';
+                    document.getElementById(`method-title-${n}`).textContent = item.title;
+                    document.getElementById(`method-desc-${n}`).textContent = item.desc;
+                });
+            }
+
+            btnDef.addEventListener('click', () => renderMethod('default'));
+            btnIre.addEventListener('click', () => renderMethod('ireneusz'));
+            document.getElementById('method-quick-toggle').addEventListener('click', () => {
+                renderMethod(currentMethodMode === 'default' ? 'ireneusz' : 'default');
+            });
+
+            // 4. KARUZELA #ADVIKE (6 KART)
+            const articles = [
+                {
+                    id: 1, format: '#casestudy', category: 'komunikaty', categoryLabel: 'Skuteczne komunikaty',
+                    title: 'Pierwsze zdanie, które zdejmuje filtr nieufności w zespole',
+                    excerpt: 'Dlaczego konstruktywna uwaga brzmi dla odbiorcy jak atak na jego wizję i jak przeformułować otwarcie wiadomości.',
+                    body: ['Ludzie rzadko odrzucają samą treść propozycji. Znacznie częściej bronią się przed intencją, którą przypisują nadawcy w pierwszych sekundach rozmowy.', 'Zakotwiczenie wiadomości we wspólnym celu zdejmuje presję defensywną i otwiera przestrzeń na szukanie rozwiązań.'],
+                    workshop: 'Wyzwania komunikacyjne'
+                },
+                {
+                    id: 2, format: '#advike', category: 'wystapienia', categoryLabel: 'Wystąpienia',
+                    title: 'Jedna teza na slajd: lekcja ze sceny akademickiej i biznesowej',
+                    excerpt: 'Jak utrzymać uwagę sali, gdy mówisz o złożonych danych i projektach.',
+                    body: ['Slajd przeładowany tekstem sprawia, że publiczność przestaje Cię słuchać i zaczyna czytać.', 'Traktuj każdy slajd jako wizualną kotwicę dla jednej konkretnej myśli.'],
+                    workshop: 'Wyzwania komunikacyjne'
+                },
+                {
+                    id: 3, format: '#advike', category: 'komunikaty', categoryLabel: 'Skuteczne komunikaty',
+                    title: 'Pryzmat informacji: jak 3 szczeble przekazu zniekształcają decyzję',
+                    excerpt: 'Gdzie w dużych organizacjach giną kluczowe informacje i jak temu zapobiegać.',
+                    body: ['Gdy komunikat przechodzi przez trzy osoby, każda z nich nieświadomie dodaje własną interpretację lub skrót myślowy.', 'Świadome oddzielenie faktów od interpretacji skraca czas uzgodnień i redukuje błędy.'],
+                    workshop: 'Pryzmat informacji'
+                },
+                {
+                    id: 4, format: '#notatka', category: 'gamifikacja', categoryLabel: 'Gamifikacja',
+                    title: 'LinkedIn to RPG: dlaczego większość użytkowników gra w złą grę',
+                    excerpt: 'Jak mechaniki znane z gier przekładają się na budowanie relacji zawodowych.',
+                    body: ['W dobrej grze gracz nigdy nie zastanawia się, co ma teraz zrobić i po czym pozna postęp.', 'Na LinkedInie jasny plan i dobór właściwych zadań dają przewagę nad chaotycznym publikowaniem.'],
+                    workshop: 'LinkedIn to RPG'
+                },
+                {
+                    id: 5, format: '#notatka', category: 'wystapienia', categoryLabel: 'Wystąpienia',
+                    title: 'Stres na scenie znika, gdy przesuwasz uwagę na widownię',
+                    excerpt: 'Zamiast kontrolować każdy gest, skup się na konkretnym problemie słuchaczy.',
+                    body: ['Trema rośnie, gdy całą uwagę kierujesz na siebie. Spada, gdy traktujesz wystąpienie jak konkretną pomoc dla sali.'],
+                    workshop: 'Wyzwania komunikacyjne'
+                },
+                {
+                    id: 6, format: '#advike', category: 'gamifikacja', categoryLabel: 'Gamifikacja',
+                    title: 'Koniec z ping-pongiem na czacie: 3 elementy kompletnej wiadomości',
+                    excerpt: 'Kontekst, propozycja decyzji i termin reakcji: prosty nawyk oszczędzający czas zespołu.',
+                    body: ['Każda wiadomość asynchroniczna powinna zawierać kontekst w jednym zdaniu, konkretną rekomendację oraz jasną informację, czego potrzebujesz i do kiedy.'],
+                    workshop: 'Pryzmat informacji'
+                }
+            ];
+
+            let filter = 'all';
+            let offset = 0;
+            const pageSize = 3;
+            const cardsEl = document.getElementById('carousel-cards-container');
+            const counterEl = document.getElementById('carousel-counter');
+            const prevBtn = document.getElementById('carousel-prev');
+            const nextBtn = document.getElementById('carousel-next');
+
+            function badgeStyle(fmt) {
+                if (fmt === '#casestudy') return 'bg-ikePurple text-white';
+                if (fmt === '#notatka') return 'bg-ikeGreen text-ikeGreenText';
+                return 'bg-ink text-paper';
+            }
+
+            function openArticle(id) {
+                const a = articles.find((x) => x.id === id);
+                if (!a) return;
+                document.getElementById('article-breadcrumb-title').textContent = a.title;
+                const badge = document.getElementById('article-format-badge');
+                badge.textContent = a.format;
+                badge.className = `px-2.5 py-0.5 border-[1.5px] border-gridLine ${badgeStyle(a.format)}`;
+                document.getElementById('article-category-label').textContent = a.categoryLabel;
+                document.getElementById('article-full-title').textContent = a.title;
+                document.getElementById('article-full-body').innerHTML = a.body.map((p) => `<p>${p}</p>`).join('');
+                document.getElementById('article-related-workshop-title').textContent = a.workshop;
+                showView('article');
+            }
+
+            function renderCarousel() {
+                const list = filter === 'all' ? articles : articles.filter((a) => a.category === filter);
+                if (offset >= list.length) offset = 0;
+                const slice = list.slice(offset, offset + pageSize);
+                cardsEl.innerHTML = slice.map((a) => `
+                    <article class="bg-card p-6 sm:p-7 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.875rem] font-bold mb-4">
+                                <span class="px-2.5 py-0.5 border-[1.5px] border-gridLine ${badgeStyle(a.format)}">${a.format}</span>
+                                <span class="text-inkMuted">${a.categoryLabel}</span>
+                            </div>
+                            <h3 class="font-bold text-[1.25rem] leading-snug mb-3">${a.title}</h3>
+                            <p class="text-[1rem] text-inkMuted leading-[1.68] mb-6">${a.excerpt}</p>
+                        </div>
+                        <div class="pt-4 border-t-[1.5px] border-gridLine">
+                            <button type="button" data-id="${a.id}" class="open-art-btn font-mono text-[0.875rem] font-bold text-ikePurple hover:text-ink underline underline-offset-4 cursor-pointer">Czytaj całość &rarr;</button>
+                        </div>
+                    </article>
+                `).join('');
+                cardsEl.querySelectorAll('.open-art-btn').forEach((b) => b.addEventListener('click', () => openArticle(Number(b.dataset.id))));
+                counterEl.textContent = `${list.length ? offset + 1 : 0}-${Math.min(offset + pageSize, list.length)} z ${list.length}`;
+                prevBtn.disabled = offset === 0;
+                nextBtn.disabled = offset + pageSize >= list.length;
+            }
+
+            document.querySelectorAll('.filter-tab').forEach((t) => t.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach((x) => {
+                    x.className = 'filter-tab px-4 py-4 font-mono text-[0.875rem] font-bold bg-paper text-ink hover:bg-ikeGreen hover:text-ikeGreenText text-left sm:text-center transition-colors cursor-pointer';
+                });
+                t.className = 'filter-tab px-4 py-4 font-mono text-[0.875rem] font-bold bg-ikePurple text-white text-left sm:text-center transition-colors cursor-pointer';
+                filter = t.dataset.filter;
+                offset = 0;
+                renderCarousel();
+            }));
+            prevBtn.addEventListener('click', () => { offset = Math.max(0, offset - pageSize); renderCarousel(); });
+            nextBtn.addEventListener('click', () => { offset += pageSize; renderCarousel(); });
+            renderCarousel();
+
+            // 5. SEJF #ADVIKE (HOLD 3.5S LUB 3 KLIKNIĘCIA)
+            const HOLD_MS = 3500;
+            const CIRC = 427.26;
+            let unlocked = false, clicks = 0, holdStart = null, rafId = null;
+            const rotor = document.getElementById('vault-dial-rotor');
+            const ring = document.getElementById('vault-progress-ring');
+            const readout = document.getElementById('vault-dial-readout');
+            const clickCounter = document.getElementById('vault-click-counter');
+            const holdBtn = document.getElementById('vault-hold-btn');
+            const holdFill = document.getElementById('vault-hold-fill');
+            const holdOverlay = document.getElementById('vault-hold-overlay');
+            const holdTimer = document.getElementById('vault-hold-timer');
+            const holdTimerAct = document.getElementById('vault-hold-timer-active');
+
+            function setPins(n) {
+                for (let i = 1; i <= 3; i++) {
+                    document.getElementById(`vault-pin-${i}`).className = i <= n
+                        ? 'px-2 py-0.5 border-[1.5px] border-gridLine bg-ikeGreen text-ikeGreenText'
+                        : 'px-2 py-0.5 border-[1.5px] border-gridLine bg-card text-inkMuted';
+                }
+            }
+
+            function unlockVault() {
+                if (unlocked) return;
+                unlocked = true;
+                if (rafId) cancelAnimationFrame(rafId);
+                setPins(3);
+                rotor.style.transform = 'rotate(360deg)';
+                ring.style.strokeDashoffset = '0';
+                ring.style.stroke = 'var(--brand-green)';
+                readout.textContent = 'OPEN';
+                clickCounter.textContent = '3/3';
+                const vb = document.getElementById('vault-badge');
+                vb.textContent = 'SKARBIEC ODBLOKOWANY';
+                vb.className = 'px-3 py-1 bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine';
+                document.getElementById('vault-locked-controls').classList.add('hidden');
+                document.getElementById('vault-unlocked-controls').classList.remove('hidden');
+                announce('Skarbiec odblokowany.');
+            }
+
+            function resetHold() {
+                if (unlocked) return;
+                if (rafId) cancelAnimationFrame(rafId);
+                holdStart = null;
+                holdFill.style.width = '0%';
+                holdOverlay.style.clipPath = 'inset(0 100% 0 0)';
+                holdTimer.textContent = '3.5s';
+                holdTimerAct.textContent = '3.5s';
+                const r = clicks / 3;
+                rotor.style.transform = `rotate(${r * 360}deg)`;
+                ring.style.strokeDashoffset = String(CIRC * (1 - r));
+                readout.textContent = clicks > 0 ? `${clicks}/3` : '3.5s';
+                setPins(clicks);
+            }
+
+            function stepHold(ts) {
+                if (!holdStart || unlocked) return;
+                const elapsed = ts - holdStart;
+                const r = Math.min(1, elapsed / HOLD_MS);
+                const rem = Math.max(0, (HOLD_MS - elapsed) / 1000).toFixed(1) + 's';
+                holdFill.style.width = `${(r * 100).toFixed(1)}%`;
+                holdOverlay.style.clipPath = `inset(0 ${(100 - r * 100).toFixed(1)}% 0 0)`;
+                holdTimer.textContent = rem;
+                holdTimerAct.textContent = rem;
+                rotor.style.transform = `rotate(${(r * 360).toFixed(1)}deg)`;
+                ring.style.strokeDashoffset = String(CIRC * (1 - r));
+                readout.textContent = rem;
+                setPins(Math.max(clicks, r >= 0.99 ? 3 : r >= 0.66 ? 2 : r >= 0.33 ? 1 : 0));
+                if (r >= 1) unlockVault();
+                else rafId = requestAnimationFrame(stepHold);
+            }
+
+            holdBtn.addEventListener('mousedown', (e) => { if (e.button === 0 && !unlocked) { holdStart = performance.now(); rafId = requestAnimationFrame(stepHold); } });
+            holdBtn.addEventListener('touchstart', () => { if (!unlocked) { holdStart = performance.now(); rafId = requestAnimationFrame(stepHold); } }, { passive: true });
+            window.addEventListener('mouseup', resetHold);
+            window.addEventListener('touchend', resetHold);
+            holdBtn.addEventListener('mouseleave', resetHold);
+
+            document.getElementById('vault-dial-trigger').addEventListener('click', () => {
+                if (unlocked) return;
+                clicks = Math.min(3, clicks + 1);
+                clickCounter.textContent = `${clicks}/3`;
+                setPins(clicks);
+                const r = clicks / 3;
+                rotor.style.transform = `rotate(${r * 360}deg)`;
+                ring.style.strokeDashoffset = String(CIRC * (1 - r));
+                readout.textContent = `${clicks}/3`;
+                if (clicks >= 3) unlockVault();
+            });
+
+            document.getElementById('vault-email-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const inp = document.getElementById('vault-email-input');
+                if (!inp.value.trim().includes('@')) { inp.focus(); return; }
+                document.getElementById('vault-checklist-result').classList.remove('hidden');
+            });
+
+            // 6. MODAL WARSZTATÓW & KONTAKT
+            const modal = document.getElementById('info-modal');
+            const wData = {
+                pryzmat: { k: 'PROGRAM WARSZTATU // 01', t: 'Pryzmat informacji', b: 'Warsztat uczy diagnozować i redukować szum informacyjny, adaptować komunikaty pod odbiorcę oraz świadomie zarządzać informacją pod presją.' },
+                wyzwania: { k: 'PROGRAM WARSZTATU // 02', t: 'Wyzwania komunikacyjne', b: 'Zestaw ćwiczeń eliminujących problemy ciągów informacji w dużych, międzynarodowych, międzykulturowych i wielopokoleniowych zespołach.' },
+                linkedin: { k: 'PROGRAM WARSZTATU // 03', t: 'LinkedIn to RPG', b: 'Autorski warsztat poświęcony skutecznemu korzystaniu z serwisu LinkedIn jako narzędzia budowania relacji zawodowych.' }
+            };
+
+            function openModal(k, t, b) {
+                document.getElementById('modal-kicker').textContent = k;
+                document.getElementById('modal-title').textContent = t;
+                document.getElementById('modal-body').textContent = b;
+                modal.classList.remove('hidden');
+            }
+            document.querySelectorAll('.workshop-preview-btn').forEach((b) => b.addEventListener('click', () => {
+                const d = wData[b.dataset.workshopId];
+                if (d) openModal(d.k, d.t, d.b);
+            }));
+            document.getElementById('open-call-modal-btn').addEventListener('click', () => openModal('15-MIN ROZMOWA', 'Krótka konsultacja potrzeb', 'Zostaw wiadomość w formularzu obok, aby dobrać termin 15-minutowej rozmowy online.'));
+            ['close-info-modal', 'modal-secondary-close', 'modal-primary-cta'].forEach((id) => document.getElementById(id).addEventListener('click', () => modal.classList.add('hidden')));
+
+            // Kopiowanie e-maila jednym kliknięciem
+            const copyBtn = document.getElementById('copy-email-btn');
+            copyBtn.addEventListener('click', () => {
+                const email = copyBtn.dataset.email;
+                const tmp = document.createElement('input');
+                tmp.value = email;
+                document.body.appendChild(tmp);
+                tmp.select();
+                try {
+                    document.execCommand('copy');
+                    const orig = copyBtn.textContent;
+                    copyBtn.textContent = 'Skopiowano!';
+                    setTimeout(() => { copyBtn.textContent = orig; }, 2200);
+                } catch (e) {}
+                document.body.removeChild(tmp);
+            });
+
+            // Walidacja formularza B2B
+            document.getElementById('b2b-contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const msg = document.getElementById('contact-message').value.trim();
+                const fb = document.getElementById('contact-form-feedback');
+                if (!name || !email.includes('@') || !msg) {
+                    fb.textContent = 'Uzupełnij imię i nazwisko, poprawny e-mail oraz wiadomość.';
+                    fb.className = 'p-4 border-[1.5px] border-gridLine bg-ikePurple text-white font-mono text-[0.875rem] font-bold';
+                    fb.classList.remove('hidden');
+                    return;
+                }
+                fb.textContent = 'Dziękuję za wiadomość! Odpowiem w ciągu 24 godzin.';
+                fb.className = 'p-4 border-[1.5px] border-gridLine bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold';
+                fb.classList.remove('hidden');
+                e.target.reset();
+            });
+        })();
+    </script>
 </body>
 </html>
