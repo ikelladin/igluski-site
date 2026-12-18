@@ -791,7 +791,7 @@
                                     <button type="button" id="copy-email-btn" data-email="kontakt@igluski.pl" class="swiss-shift w-full px-5 py-4 bg-paper text-ink hover:bg-ikePurple hover:text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center cursor-pointer">
                                         Skopiuj e-mail (kontakt@igluski.pl)
                                     </button>
-                                    <button type="button" id="open-call-modal-btn" class="swiss-shift w-full px-5 py-4 bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center cursor-pointer">
+                                    <button type="button" id="open-call--btn" class="swiss-shift w-full px-5 py-4 bg-ikeGreen text-ikeGreenText font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center cursor-pointer">
                                         Umów 15-min rozmowę &rarr;
                                     </button>
                                 </div>
@@ -966,6 +966,7 @@
             </div>
             <h3 id="modal-title" class="font-bold text-[1.75rem] tracking-tight leading-tight"></h3>
             <p id="modal-body" class="text-[1.0625rem] text-ink leading-[1.68]"></p>
+            <p id="modal-note" class="hidden px-4 py-3 bg-ikeGreen text-ikeGreenText border-[1.5px] border-gridLine font-mono text-[0.875rem] font-bold"></p>
             <div class="pt-3 flex flex-col sm:flex-row gap-3">
                 <a href="#kontakt" id="modal-primary-cta" class="swiss-shift flex-1 py-4 px-5 bg-ikePurple text-white font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine text-center">Zapytaj o termin &rarr;</a>
                 <button type="button" id="modal-secondary-close" class="py-4 px-5 bg-card text-ink font-mono text-[0.875rem] font-bold border-[1.5px] border-gridLine cursor-pointer">Wróć</button>
@@ -1370,23 +1371,44 @@
             });
 
             // 6. MODAL WARSZTATÓW & KONTAKT
-            const modal = document.getElementById('info-modal');
-            const wData = {
-                pryzmat: { k: 'PROGRAM WARSZTATU // 01', t: 'Pryzmat informacji', b: 'Warsztat uczy diagnozować i redukować szum informacyjny, adaptować komunikaty pod odbiorcę oraz świadomie zarządzać informacją pod presją.' },
-                wyzwania: { k: 'PROGRAM WARSZTATU // 02', t: 'Wyzwania komunikacyjne', b: 'Zestaw ćwiczeń eliminujących problemy ciągów informacji w dużych, międzynarodowych, międzykulturowych i wielopokoleniowych zespołach.' },
-                linkedin: { k: 'PROGRAM WARSZTATU // 03', t: 'LinkedIn to RPG', b: 'Autorski warsztat poświęcony skutecznemu korzystaniu z serwisu LinkedIn jako narzędzia budowania relacji zawodowych.' }
-            };
+const modal = document.getElementById('info-modal');
+const modalNote = document.getElementById('modal-note');
+const wData = {
+    pryzmat: {
+        k: 'PROGRAM WARSZTATU // 01',
+        t: 'Pryzmat informacji',
+        b: 'Warsztat uczy diagnozować i redukować szum informacyjny, adaptować komunikaty pod odbiorcę oraz świadomie zarządzać informacją pod presją.',
+        n: 'Strona warsztatu wkrótce'
+    },
+    wyzwania: {
+        k: 'PROGRAM WARSZTATU // 02',
+        t: 'Wyzwania komunikacyjne',
+        b: 'Zestaw ćwiczeń eliminujących problemy ciągów informacji w dużych, międzynarodowych, międzykulturowych i wielopokoleniowych zespołach.'
+    },
+    linkedin: {
+        k: 'PROGRAM WARSZTATU // 03',
+        t: 'LinkedIn to RPG',
+        b: 'Autorski warsztat poświęcony skutecznemu korzystaniu z serwisu LinkedIn jako narzędzia budowania relacji zawodowych.'
+    }
+};
 
-            function openModal(k, t, b) {
-                document.getElementById('modal-kicker').textContent = k;
-                document.getElementById('modal-title').textContent = t;
-                document.getElementById('modal-body').textContent = b;
-                modal.classList.remove('hidden');
-            }
-            document.querySelectorAll('.workshop-preview-btn').forEach((b) => b.addEventListener('click', () => {
-                const d = wData[b.dataset.workshopId];
-                if (d) openModal(d.k, d.t, d.b);
-            }));
+function openModal(k, t, b, n = '') {
+    document.getElementById('modal-kicker').textContent = k;
+    document.getElementById('modal-title').textContent = t;
+    document.getElementById('modal-body').textContent = b;
+    if (n) {
+        modalNote.textContent = n;
+        modalNote.classList.remove('hidden');
+    } else {
+        modalNote.textContent = '';
+        modalNote.classList.add('hidden');
+    }
+    modal.classList.remove('hidden');
+}
+document.querySelectorAll('.workshop-preview-btn').forEach((b) => b.addEventListener('click', () => {
+    const d = wData[b.dataset.workshopId];
+    if (d) openModal(d.k, d.t, d.b, d.n || '');
+}));
             document.getElementById('open-call-modal-btn').addEventListener('click', () => openModal('15-MIN ROZMOWA', 'Krótka konsultacja potrzeb', 'Zostaw wiadomość w formularzu obok, aby dobrać termin 15-minutowej rozmowy online.'));
             ['close-info-modal', 'modal-secondary-close', 'modal-primary-cta'].forEach((id) => document.getElementById(id).addEventListener('click', () => modal.classList.add('hidden')));
 
