@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ireneusz Głuski | Komunikacja, warsztaty i projektowanie informacji</title>
+  <meta name="description" content="Ireneusz Głuski (igluski.pl) — warsztaty komunikacyjne i symulacje decyzyjne dla zespołów B2B, uczelni i instytucji. Doświadczenie od 2016 r." />
+  <link rel="canonical" href="https://igluski.pl/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ireneusz Głuski",
+    "url": "https://igluski.pl/",
+    "email": "mailto:kontakt@igluski.pl",
+    "jobTitle": "Trener komunikacji i twórca warsztatów"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #E6E4DD;
+      --surface: #FFFFFF;
+      --surface-alt: #F7F7F5;
+      --line: #121212;
+      --text: #121212;
+      --muted: #4A4A4F;
+      --purple: #8547FF;
+      --green: #34B682;
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    .bento {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-links a:hover { color: var(--purple); }
+    .btn {
+      display: inline-block;
+      background: var(--purple);
+      color: #FFFFFF !important;
+      border: 1.5px solid var(--line);
+      padding: 9px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #121212; }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text) !important;
+    }
+    .btn-ghost:hover {
+      background: var(--green);
+      color: #121212 !important;
+    }
+    .hero {
+      padding: 42px 28px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--purple);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 56ch;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-side {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      display: grid;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--green);
+      border: 1.5px solid var(--line);
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .trust {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface-alt);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--purple);
+    }
+    h2 { font-size: 22px; letter-spacing: -0.01em; }
+    .card p { font-size: 15px; color: var(--muted); }
+    .vault {
+      background: #121212;
+      color: #FFFFFF;
+      padding: 26px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .vault p { color: #D4D4D8; max-width: 60ch; font-size: 14.5px; margin-top: 6px; }
+    .footer {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .copy-msg {
+      color: var(--green);
+      font-weight: 600;
+      margin-left: 8px;
+      display: none;
+    }
+    @media (max-width: 780px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="bento nav">
+      <a href="/" class="brand">igluski.pl // #advike</a>
+      <div class="nav-links">
+        <a href="/o-mnie/">O mnie</a>
+        <a href="/karta-przygotowania-a4.html">Karta A4</a>
+        <a href="#kontakt" class="btn">Kontakt</a>
+      </div>
+    </nav>
+
+    <header class="bento hero">
+      <div>
+        <div class="kicker">Ireneusz Głuski • od 2016 r.</div>
+        <h1>Projektuję komunikację i warsztaty, które porządkują decyzje w zespołach.</h1>
+        <p class="lead">
+          Wspieram firmy B2B, uczelnie i instytucje publiczne w ograniczaniu szumu informacyjnego,
+          budowaniu jasnych procesów oraz prowadzeniu ważnych rozmów bez zbędnych tarć.
+        </p>
+        <div class="actions">
+          <a href="#kontakt" class="btn">Napisz do mnie</a>
+          <a href="/o-mnie/" class="btn btn-ghost">Poznaj moje podejście</a>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <span class="badge">Doświadczenie od 2016</span>
+        <div><strong>Branże:</strong> IT, Fashion, Retail, Zrównoważony rozwój</div>
+        <div><strong>Format:</strong> Warsztaty zamknięte, symulacje, wystąpienia</div>
+        <div><strong>E-mail:</strong> kontakt@igluski.pl</div>
+      </aside>
+    </header>
+
+    <section class="bento trust">
+      <span>Zaufali m.in.:</span>
+      <strong>Miasto Kraków</strong>
+      <strong>Uniwersytet Jagielloński</strong>
+      <strong>UMCS</strong>
+    </section>
+
+    <section class="grid-2">
+      <article class="bento card">
+        <span class="tag">[01] WARSZTATY I SYMULACJE</span>
+        <h2>Praca na realnych scenariuszach</h2>
+        <p>
+          Zamiast teorii z podręczników, zespoły testują w praktyce, jak informacja zmienia się
+          pod wpływem ról, presji i skrótów myślowych. Każdy warsztat dostosowuję do wyzwań danej grupy.
+        </p>
+      </article>
+      <article class="bento card">
+        <span class="tag">[02] #ADVIKE / KOMUNIKACJA</span>
+        <h2>Narzędzia gotowe do użycia</h2>
+        <p>
+          Proste schematy przygotowania do trudnych rozmów, mapy wpływów i materiały,
+          do których można wrócić w 15 minut przed ważnym spotkaniem.
+        </p>
+      </article>
+    </section>
+
+    <section class="bento vault">
+      <div>
+        <span class="tag" style="color: var(--green);">SEJF NARZĘDZI // PDF / DRUK</span>
+        <h2>Karta przygotowania do ważnej rozmowy (A4)</h2>
+        <p>
+          1-stronicowy arkusz do druku lub wypełnienia cyfrowo. Pomaga uporządkować fakty,
+          nastawienie, strefę wpływu oraz plan z przyciskiem pauzy przed spotkaniem.
+        </p>
+      </div>
+      <a href="/karta-przygotowania-a4.html" class="btn" style="background: var(--green); color: #121212 !important;">
+        Otwórz kartę A4
+      </a>
+    </section>
+
+    <footer id="kontakt" class="bento footer">
+      <div>
+        <strong>Kontakt:</strong> kontakt@igluski.pl
+        <button class="btn btn-ghost" style="padding: 4px 10px; font-size: 11px; margin-left: 8px;" onclick="copyMail()">Kopiuj e-mail</button>
+        <span id="copy-msg" class="copy-msg">Skopiowano</span>
+      </div>
+      <div>© 2026 Ireneusz Głuski • igluski.pl</div>
+    </footer>
+  </div>
+
+  <script>
+    function copyMail() {
+      navigator.clipboard.writeText('kontakt@igluski.pl');
+      const msg = document.getElementById('copy-msg');
+      msg.style.display = 'inline';
+      setTimeout(() => { msg.style.display = 'none'; }, 2000);
+    }
+  </script>
+</body>
+</html>
