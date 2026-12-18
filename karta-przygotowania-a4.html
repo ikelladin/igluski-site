@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karta przygotowania do ważnej rozmowy | igluski.pl #advike</title>
+
+  <!-- Fonty Google: Space Grotesk (400-700) + IBM Plex Mono (400-600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Motyw domyślny: Jasny papier (spokojne, niemęczące oczu tła) */
+    :root,
+    html[data-theme="light"] {
+      --bg-outside: #C8C5BC;
+      --bg-sheet: #DFDDD6;
+      --surface: #FFFFFF;
+      --surface-alt: #F7F7F5;
+      --line: #121212;
+      --text: #121212;
+      --muted: #52525B;
+      --purple: #8547FF;
+      --purple-soft: #F4F0FF;
+      --purple-text: #FFFFFF;
+      --green: #34B682;
+      --green-soft: #ECF9F3;
+      --green-text: #121212;
+      --footer-bg: #121212;
+      --footer-text: #FFFFFF;
+      --input-rule: #A1A1AA;
+      --guide-line: #D8D8DF;
+      --quote-bg: #FFFFFF;
+    }
+
+    /* Motyw opcjonalny: Ciemny (nocny) */
+    html[data-theme="dark"] {
+      --bg-outside: #0A0A0C;
+      --bg-sheet: #121214;
+      --surface: #1B1B1F;
+      --surface-alt: #16161A;
+      --line: #3E3E48;
+      --text: #F4F4F0;
+      --muted: #A1A1AA;
+      --purple: #7C3AED;
+      --purple-soft: #221A33;
+      --purple-text: #FFFFFF;
+      --green: #34B682;
+      --green-soft: #13261F;
+      --green-text: #0B0B0D;
+      --footer-bg: #0D0D0F;
+      --footer-text: #F4F4F0;
+      --input-rule: #52525B;
+      --guide-line: #2F2F38;
+      --quote-bg: #121214;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background: var(--bg-outside);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 16px 0 32px;
+    }
+
+    /* Pasek narzędziowy (ukrywany przy druku) */
+    .print-bar {
+      width: 210mm;
+      max-width: 96vw;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+
+    .print-bar-meta {
+      font-weight: 500;
+    }
+
+    .print-bar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .bar-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      padding: 7px 13px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .bar-btn:hover {
+      background: var(--green);
+      color: #121212;
+    }
+
+    .bar-btn.primary {
+      background: var(--purple);
+      color: #FFFFFF;
+    }
+
+    .bar-btn.primary:hover {
+      background: #121212;
+      color: #FFFFFF;
+    }
+
+    /* Arkusz A4 (210mm x 297mm) */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 6mm;
+      background: var(--bg-sheet);
+      box-sizing: border-box;
+      margin: 0 auto;
+    }
+
+    /* Pionowy stos 7 niezależnych boxów Bento (bez display:flex) */
+    .bento-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5mm;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Niezależny .bento-box */
+    .bento-box {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      box-sizing: border-box;
+      overflow: hidden;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5px;
+      background-color: var(--line);
+    }
+
+    /* Wewnętrzne siatki CSS Grid bez podwójnych borderów */
+    .grid-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5px;
+      background: var(--line);
+      width: 100%;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5px;
+      background: var(--line);
+      width: 100%;
+    }
+
+    .grid-3-facts {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 0.6fr);
+      gap: 1.5px;
+      background: var(--line);
+      width: 100%;
+    }
+
+    .grid-2-facts {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: 1.5px;
+      background: var(--line);
+      width: 100%;
+    }
+
+    .cell {
+      background: var(--surface);
+      padding: 2.2mm 3.2mm;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .cell-alt {
+      background: var(--surface-alt);
+    }
+
+    .cell-compact {
+      padding: 2mm 3mm;
+    }
+
+    /* Nagłówek główny */
+    .header-main {
+      background: var(--surface);
+      padding: 3.2mm 4mm;
+    }
+
+    .header-main h1 {
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 1.2mm;
+    }
+
+    .header-main p {
+      font-size: 8.2pt;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .header-brand {
+      background: var(--purple);
+      color: var(--purple-text);
+      padding: 3.2mm 4.2mm;
+      display: grid;
+      align-content: center;
+      justify-items: end;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.2pt;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .header-brand strong {
+      font-size: 9.2pt;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    /* Pasek tytułu sekcji */
+    .sec-head {
+      background: var(--surface-alt);
+      padding: 1.7mm 3.2mm;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .sec-title-wrap {
+      display: inline-grid;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 2.2mm;
+      white-space: nowrap;
+    }
+
+    .sec-badge {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.2pt;
+      font-weight: 600;
+      line-height: 1;
+      padding: 0.9mm 1.8mm;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 6.5mm;
+      text-align: center;
+    }
+
+    .sec-badge.purple {
+      background: var(--purple);
+      color: var(--purple-text);
+    }
+
+    .sec-badge.green {
+      background: var(--green);
+      color: var(--green-text);
+    }
+
+    .sec-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .sec-lead {
+      font-size: 7pt;
+      color: var(--muted);
+      font-style: italic;
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    /* Etykiety i pola do pisania */
+    .field-label {
+      display: block;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.22;
+      margin-bottom: 0.5mm;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 6.5pt;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.22;
+      margin-bottom: 0.8mm;
+    }
+
+    input[type="text"],
+    textarea {
+      display: block;
+      width: 100%;
+      border: none;
+      border-bottom: 1px dashed var(--input-rule);
+      background: transparent;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 8pt;
+      color: var(--text);
+      padding: 0.4mm 0;
+      line-height: 1.3;
+      resize: none;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-bottom: 1.5px solid var(--purple);
+    }
+
+    /* Stałe, przewidywalne wysokości textarea */
+    .area-10 {
+      height: 10mm;
+      min-height: 10mm;
+    }
+
+    .area-9-5 {
+      height: 9.5mm;
+      min-height: 9.5mm;
+    }
+
+    .area-9 {
+      height: 9mm;
+      min-height: 9mm;
+    }
+
+    /* Pola z subtelnymi liniami pomocniczymi do pisania długopisem */
+    .area-lined-22 {
+      height: 22mm;
+      min-height: 22mm;
+      line-height: 5.5mm;
+      padding: 0;
+      border-bottom: none;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(5.5mm - 1px),
+        var(--guide-line) calc(5.5mm - 1px),
+        var(--guide-line) 5.5mm
+      );
+    }
+
+    .area-lined-13 {
+      height: 13mm;
+      min-height: 13mm;
+      line-height: 6.5mm;
+      padding: 0;
+      border-bottom: none;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(6.5mm - 1px),
+        var(--guide-line) calc(6.5mm - 1px),
+        var(--guide-line) 6.5mm
+      );
+    }
+
+    /* Checkboxy */
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.3mm 3.4mm;
+      margin-top: 0.8mm;
+    }
+
+    .checks-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6mm;
+      margin-top: 1.5mm;
+    }
+
+    .check-item {
+      display: inline-grid;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 1.3mm;
+      font-size: 7.5pt;
+      color: var(--text);
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 3mm;
+      height: 3mm;
+      border: 1.2px solid var(--line);
+      background: var(--surface);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--purple);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 0.78mm;
+      top: 0.14mm;
+      width: 0.95mm;
+      height: 1.7mm;
+      border: solid #FFFFFF;
+      border-width: 0 1.2px 1.2px 0;
+      transform: rotate(45deg);
+    }
+
+    .inline-input {
+      display: inline-block !important;
+      width: 28mm !important;
+      font-size: 7.3pt !important;
+      padding: 0 !important;
+    }
+
+    /* Pasek Reset */
+    .reset-strip {
+      background: var(--green-soft);
+      border-left: 3.5px solid var(--green);
+      padding: 2mm 3.2mm;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 2.8mm;
+    }
+
+    .reset-badge {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.7mm 1.9mm;
+      border: 1.2px solid var(--green);
+      background: var(--surface);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .reset-text {
+      font-size: 7.4pt;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    /* Przycisk pauzy */
+    .pause-callout {
+      background: var(--purple-soft);
+      border-left: 3.5px solid var(--purple);
+      padding: 2.2mm 3.2mm;
+    }
+
+    .pause-text {
+      font-size: 7.1pt;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 1.4mm;
+    }
+
+    .pause-quote {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 6.9pt;
+      line-height: 1.34;
+      color: var(--text);
+      background: var(--quote-bg);
+      border: 1px solid var(--line);
+      padding: 1.5mm 2.2mm;
+    }
+
+    /* Stopka karty */
+    .footer-bar {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 2.1mm 3.2mm;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 6.9pt;
+      line-height: 1.2;
+    }
+
+    .footer-bar .accent {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Reguły druku: dokładnie 1 strona A4 */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        background: var(--bg-sheet);
+      }
+
+      .print-bar {
+        display: none !important;
+      }
+
+      .a4-sheet {
+        padding: 5.5mm;
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        background: var(--bg-sheet);
+        overflow: hidden;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pasek narzędziowy (ukrywany przy druku) -->
+  <div class="print-bar">
+    <span class="print-bar-meta">Podgląd A4 (210 × 297 mm) | igluski.pl #advike</span>
+    <div class="print-bar-actions">
+      <button type="button" class="bar-btn" id="theme-toggle-btn">Motyw: Jasny papier</button>
+      <button type="button" class="bar-btn primary" onclick="window.print()">Drukuj / Zapisz PDF</button>
+    </div>
+  </div>
+
+  <!-- Arkusz A4 -->
+  <main class="a4-sheet">
+    <form class="bento-stack" autocomplete="off">
+
+      <!-- 1. NAGŁÓWEK -->
+      <header class="bento-box">
+        <div class="grid-header">
+          <div class="header-main">
+            <h1>Karta przygotowania do ważnej rozmowy</h1>
+            <p>15 minut na uporządkowanie głowy przed spotkaniem. Od faktów do konkretnego planu.</p>
+          </div>
+          <div class="header-brand">
+            <strong>igluski.pl</strong>
+            <span>Zestaw narzędzi #advike</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. [01] FAKTY -->
+      <section class="bento-box">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">01</span>
+            <h2 class="sec-title">Fakty</h2>
+          </div>
+          <span class="sec-lead">Zanim przejdziesz dalej, uporządkuj swoją sytuację w głowie.</span>
+        </div>
+        <div class="grid-3-facts">
+          <div class="cell">
+            <label class="field-label" for="f-kto">Kto bierze udział</label>
+            <input type="text" id="f-kto" />
+          </div>
+          <div class="cell">
+            <label class="field-label" for="f-powod">Główny powód spotkania</label>
+            <input type="text" id="f-powod" />
+          </div>
+          <div class="cell">
+            <label class="field-label" for="f-czas">Czas trwania</label>
+            <input type="text" id="f-czas" placeholder="np. 45 min" />
+          </div>
+        </div>
+        <div class="grid-2-facts">
+          <div class="cell">
+            <label class="field-label" for="f-rola">Moja rola w tej rozmowie</label>
+            <input type="text" id="f-rola" />
+          </div>
+          <div class="cell">
+            <label class="field-label" for="f-cel-innych">Cel drugiej strony (czego prawdopodobnie oczekują)</label>
+            <input type="text" id="f-cel-innych" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. [02] NASTAWIENIE -->
+      <section class="bento-box">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge purple">02</span>
+            <h2 class="sec-title">Nastawienie</h2>
+          </div>
+          <span class="sec-lead">Emocje nazwane na papierze, nawet te negatywne, tracą moc.</span>
+        </div>
+        <div class="cell">
+          <span class="field-label">Jaką emocję odczuwam teraz najmocniej?</span>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" /> spokój</label>
+            <label class="check-item"><input type="checkbox" /> ciekawość</label>
+            <label class="check-item"><input type="checkbox" /> gotowość</label>
+            <label class="check-item"><input type="checkbox" /> napięcie</label>
+            <label class="check-item"><input type="checkbox" /> zniecierpliwienie</label>
+            <label class="check-item"><input type="checkbox" /> niepewność</label>
+            <label class="check-item"><input type="checkbox" /> zmęczenie</label>
+            <label class="check-item"><input type="checkbox" /> inne: <input type="text" class="inline-input" /></label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="cell">
+            <label class="field-label" for="n-wplyw">Co najmocniej wpływa teraz na ten stan</label>
+            <span class="field-hint">(np. omawiany problem, brak konkretów od rozmówcy, poprzednie doświadczenia)</span>
+            <textarea id="n-wplyw" class="area-10" rows="2"></textarea>
+          </div>
+          <div class="cell">
+            <span class="field-label">Czy to, co teraz zaprząta mi głowę, opiera się na faktach, czy na moim założeniu?</span>
+            <div class="checks-stack">
+              <label class="check-item"><input type="checkbox" /> Opiera się na faktach</label>
+              <label class="check-item"><input type="checkbox" /> To na razie moje założenie</label>
+            </div>
+          </div>
+        </div>
+        <div class="reset-strip">
+          <span class="reset-badge">RESET 60 SEK</span>
+          <p class="reset-text">
+            Zamknij oczy. Zrób dwa szybkie wdechy nosem i jeden długi wydech ustami. Rozluźnij szczękę, rozluźnij ręce.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. [03] MOJA STREFA WPŁYWU (ZWARTA SIATKA 2x2) -->
+      <section class="bento-box">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge green">03</span>
+            <h2 class="sec-title">Moja strefa wpływu</h2>
+          </div>
+          <span class="sec-lead">Zapewnij sobie równowagę i wejdź na spotkanie jako partner, a nie petent.</span>
+        </div>
+        <div class="grid-2">
+          <div class="cell cell-compact">
+            <label class="field-label" for="w-zespol">Jak wpływam na zespół?</label>
+            <span class="field-hint">(np. porządkuję chaos, pilnuję detali i terminów, zadaję ważne pytania)</span>
+            <textarea id="w-zespol" class="area-9-5" rows="2"></textarea>
+          </div>
+          <div class="cell cell-compact">
+            <label class="field-label" for="w-wiedza">Co wiem o projektach, czego inni musieliby szukać?</label>
+            <span class="field-hint">(np. znam historię projektu, niuanse techniczne, mam długą relację z klientem)</span>
+            <textarea id="w-wiedza" class="area-9-5" rows="2"></textarea>
+          </div>
+          <div class="cell cell-compact cell-alt">
+            <label class="field-label" for="w-100">Co zależy w 100% ode mnie? (Na tych rzeczach warto się skupić)</label>
+            <span class="field-hint">(np. to, jak mówię, to, jak jestem przygotowany/a, to, jakie pytania zadam)</span>
+            <textarea id="w-100" class="area-9-5" rows="2"></textarea>
+          </div>
+          <div class="cell cell-compact cell-alt">
+            <label class="field-label" for="w-nie">Co ode mnie nie zależy?</label>
+            <span class="field-hint">(np. humor rozmówcy)</span>
+            <textarea id="w-nie" class="area-9-5" rows="2"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. [04] PLAN -->
+      <section class="bento-box">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge purple">04</span>
+            <h2 class="sec-title">Plan</h2>
+          </div>
+          <span class="sec-lead">Celem tej karty nie jest wygrana w rozmowie, a poczucie, że wszystkie decyzje zostały podjęte świadomie.</span>
+        </div>
+        <div class="cell">
+          <label class="field-label" for="p-wspolny">Gdzie mój cel spotyka się z celami innych?</label>
+          <input type="text" id="p-wspolny" />
+        </div>
+        <div class="grid-2">
+          <div class="cell">
+            <label class="field-label" for="p-perf">Jaki jest mój cel: Rozwiązanie perfekcyjne</label>
+            <textarea id="p-perf" class="area-9" rows="2"></textarea>
+          </div>
+          <div class="cell">
+            <label class="field-label" for="p-poz">Jaki jest mój cel: Rozwiązanie pozytywne</label>
+            <textarea id="p-poz" class="area-9" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="pause-callout">
+          <p class="pause-text">
+            Jeśli propozycja drugiej strony jest niesatysfakcjonująca albo poczuję presję do podjęcia decyzji, odsunę tę decyzję w czasie. <strong>WAŻNE:</strong> podaj konkretne wartości, wtedy pauza jest Twoją decyzją, a nie odwlekaniem.
+          </p>
+          <div class="pause-quote">
+            „Dzięki za tę propozycję. Potrzebuję chwili, żeby to na spokojnie przemyśleć i wrócę z odpowiedzią w [konkretny dzień / godzina].”
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="cell">
+            <label class="field-label" for="p-otwarcie">Moje otwarcie</label>
+            <span class="field-hint">(Napisz dosłownie pierwsze 1 lub 2 zdania, żeby ułatwić sobie rozpoczęcie rozmowy)</span>
+            <textarea id="p-otwarcie" class="area-lined-22" rows="4"></textarea>
+          </div>
+          <div class="cell">
+            <label class="field-label" for="p-pytanie">Pytanie w dołku</label>
+            <span class="field-hint">(Twoje narzędzie, na wypadek gdybyś utknął/utknęła w rozmowie. Powinno się zaczynać od „jak” lub „co”)</span>
+            <textarea id="p-pytanie" class="area-lined-22" rows="4"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. [+] PO SPOTKANIU -->
+      <section class="bento-box">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge green">+</span>
+            <h2 class="sec-title">Po spotkaniu</h2>
+          </div>
+          <span class="sec-lead">Domknięcie ustaleń i jedna lekcja dla Ciebie.</span>
+        </div>
+        <div class="grid-2">
+          <div class="cell">
+            <label class="field-label" for="after-ustalenia">Ustalenia <span style="font-weight: 400; color: var(--muted);">(kolejne kroki. Kto/co/termin)</span></label>
+            <textarea id="after-ustalenia" class="area-lined-13" rows="2"></textarea>
+          </div>
+          <div class="cell">
+            <label class="field-label" for="after-wniosek">1 wniosek <span style="font-weight: 400; color: var(--muted);">(lekcja na dziś)</span></label>
+            <textarea id="after-wniosek" class="area-lined-13" rows="2"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. STOPKA -->
+      <footer class="bento-box">
+        <div class="footer-bar">
+          <span>Ten schemat to wycinek podejścia, nad którym pracujemy na warsztatach komunikacyjnych.</span>
+          <span>Więcej narzędzi: <span class="accent">igluski.pl | #advike</span></span>
+        </div>
+      </footer>
+
+    </form>
+  </main>
+
+  <script>
+    // Przełącznik motywu: Jasny papier / Ciemny (nocny)
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+
+      btn.addEventListener('click', function () {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.setAttribute('data-theme', 'light');
+          btn.textContent = 'Motyw: Jasny papier';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          btn.textContent = 'Motyw: Ciemny (nocny)';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
